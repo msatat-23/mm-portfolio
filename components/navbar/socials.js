@@ -1,0 +1,28 @@
+import Link from "next/link";
+import classes from "./socials.module.css";
+import GithubIcon from "@/icons/github";
+import LinkedIn from "@/icons/linkedin";
+import { SettingsIcon } from "@/icons/settings";
+import { motion } from "motion/react";
+
+const Socials = ({ setOpen, showSettings }) => {
+
+
+    return <div className={classes.socials}>
+        <Link href="https://github.com/msatat-23" target="_blank">
+            <GithubIcon />
+        </Link>
+        <Link href="https://www.linkedin.com/in/muhammad-msatat" target="_blank">
+            <LinkedIn />
+        </Link>
+        {
+            showSettings &&
+            <motion.button
+                whileTap={{ rotate: 90 }}
+                onClick={() => { setOpen(prev => !prev); }} >
+                <SettingsIcon />
+            </motion.button>
+        }
+    </div>
+};
+export default Socials;

@@ -1,0 +1,8 @@
+.path {
+  stroke: var(--color-ntext);
+}
+@media (min-width: 768px) {
+  .svg {
+    display: none;
+  }
+}

@@ -1,0 +1,10 @@
+.logo {
+  cursor: pointer;
+  direction: ltr;
+}
+@media (min-width: 768px) {
+  .logo {
+    width: 90px;
+    height: 40px;
+  }
+}

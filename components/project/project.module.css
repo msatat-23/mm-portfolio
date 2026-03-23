@@ -1,0 +1,97 @@
+.project {
+  width: 300px;
+  height: 500px;
+  background-color: var(--color-card-bg);
+  box-shadow: 2px 2px 6px 0 rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform 0.3s ease-out;
+}
+.image:hover {
+  transform: scale(1.05);
+}
+.cardContent {
+  width: 100%;
+  padding: 22px 15px 22px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 30px;
+}
+.projectInfo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  height: 210px;
+}
+.h1 {
+  width: 100%;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color-card);
+}
+.desc {
+  width: 100%;
+  font-size: 14px;
+  color: var(--color-card);
+}
+.links {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.linkContainer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  text-decoration: underline;
+  font-size: 14px;
+}
+.p {
+  font-size: 14px;
+}
+@media (min-width: 768px) {
+  .project {
+    width: 350px;
+    height: 567px;
+  }
+  .image {
+    height: 260px;
+  }
+  .cardContent {
+    gap: 20px;
+  }
+  .projectInfo {
+    gap: 12px;
+  }
+  .h1 {
+    font-size: 20px;
+  }
+  .desc {
+    font-size: 16px;
+  }
+  .linkContainer {
+    font-size: 16px;
+  }
+  .p {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1023px) {
+  .project {
+    width: 373px;
+  }
+}
