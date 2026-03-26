@@ -36,6 +36,9 @@ const Projects = () => {
                 )
             }
         </div>
+        <h2 className={classes.h2}>
+            GitHub repository for each project available upon request
+        </h2>
     </div>
 };
 export default Projects;

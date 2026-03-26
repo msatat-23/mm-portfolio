@@ -40,6 +40,21 @@ const Navbar = () => {
         `${classes.link} ${active === "about" ? classes.active : ""}`,
     ];
 
+    useEffect(() => {
+
+        const links = document.querySelectorAll(`.${classes.link}`);
+
+        const handleClick = (e) => {
+            e.target.blur();
+        };
+
+        links.forEach((link) => link.addEventListener("click", handleClick));
+
+        return () => {
+            links.forEach((link) => link.removeEventListener("click", handleClick));
+        };
+    }, []);
+
     return <>
         <div className={classes.navbar}>
             <Logo />

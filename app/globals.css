@@ -19,6 +19,7 @@
   --color-links: #ffffff;
   --color-settings-icon: white;
   --color-rights: #e0e0e0;
+  --color-h2: #ffd166;
   --opacity-settings-icon: 0.4;
   --transition-theme: 0.5s ease-in-out;
   --font-poppins: "Poppins", sans-serif;
@@ -41,6 +42,7 @@
   --color-links: #000000;
   --color-settings-icon: #1f2937;
   --color-rights: #333333;
+  --color-h2: #2c3e50;
   --opacity-settings-icon: 0.7;
 }
 

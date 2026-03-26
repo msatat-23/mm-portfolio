@@ -29,9 +29,9 @@ const Project = ({ image, title, description, liveLink }) => {
                             {t("livePreviewNotAvailable")}
                         </p>
                 }
-                <Link className={classes.linkContainer} href="/">
+                {/* <Link className={classes.linkContainer} href="/">
                     {t("details")}
-                </Link>
+                </Link> */}
             </div>
         </div>
     </div>
