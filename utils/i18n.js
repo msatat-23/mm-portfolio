@@ -46,7 +46,8 @@ const resources = {
             phonecombo: "Phone / Whatsapp / Telegram",
             linkedin: "LinkedIn",
             github: "GitHub",
-            downloadcv: "Download CV"
+            downloadcv: "Download CV",
+            repoavailable: "GitHub repository for each project available upon request"
         }
     },
     ar: {
@@ -89,7 +90,8 @@ const resources = {
             phonecombo: "الهاتف / واتساب / تيليغرام",
             linkedin: "LinkedIn",
             github: "GitHub",
-            downloadcv: "تحميل السيرة الذاتية"
+            downloadcv: "تحميل السيرة الذاتية",
+            repoavailable: "مستودع GitHub لكل مشروع متاح عند الطلب"
         }
     }
 };

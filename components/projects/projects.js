@@ -37,7 +37,7 @@ const Projects = () => {
             }
         </div>
         <h2 className={classes.h2}>
-            GitHub repository for each project available upon request
+            {t("repoavailable")}
         </h2>
     </div>
 };

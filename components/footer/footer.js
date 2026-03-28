@@ -38,13 +38,13 @@ const Footer = () => {
                     <Link href="/">
                         {t("home")}
                     </Link>
-                    <Link href="#techstack">
+                    <Link href="/#techstack">
                         {t("techstack")}
                     </Link>
-                    <Link href="#projects">
+                    <Link href="/#projects">
                         {t("projects")}
                     </Link>
-                    <Link href="/">
+                    <Link href="#footer">
                         {t("contact")}
                     </Link>
                     <Link href="/about">

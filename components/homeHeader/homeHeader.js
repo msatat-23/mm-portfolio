@@ -20,7 +20,7 @@ const HomeHeader = () => {
                 components={{ br: <br />, span: <span className={classes.name} /> }} />
         </div>
         <img
-            src="/images/pic.jpg"
+            src="/images/avatar.png"
             className={classes.image}
         />
     </div>);
