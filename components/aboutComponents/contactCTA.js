@@ -56,7 +56,7 @@ const ContactCTA = () => {
             </li>
             <li>
                 <a className={classes.a}
-                    href={``}
+                    href="/pdf/Muhammad_msatat_CV.pdf"
                     download="Muhammad_Msatat_CV.pdf">
                     {t("downloadcv")}
                 </a>
