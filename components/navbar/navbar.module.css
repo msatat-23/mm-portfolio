@@ -1,0 +1,113 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 15px;
+  background: var(--color-nav-bg);
+  border-bottom: 1px solid var(--color-nav-border);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  transition:
+    background 0.5s ease-in-out,
+    color 0.5s ease-in-out,
+    border 0.5s ease-in-out;
+}
+.rightWing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+}
+.menu {
+  display: none;
+}
+.menu.showMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70%;
+  background-color: var(--color-sidebar-bg);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 60px 20px 0 20px;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+  border-right: 1px solid #2f2f2f;
+  animation: slideMenu 0.5s ease;
+  z-index: 2;
+}
+@keyframes slideMenu {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.link {
+  transition: all 0.6s ease;
+  border-bottom: 2px solid transparent;
+  font-weight: normal;
+}
+.link:hover:not(.active) {
+  color: #3795e9;
+  border-bottom: 1px solid #3795e9;
+}
+.link:active {
+  color: inherit;
+  border-bottom: 2px solid transparent;
+}
+.active {
+  color: #3795e9;
+  font-weight: bold;
+  border-bottom: 2px solid #3795e9;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  animation: showBackdrop 0.5s ease;
+}
+@keyframes showBackdrop {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+@media (min-width: 768px) {
+  .menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+  }
+}
+@media (min-width: 1024px) {
+  .menu {
+    gap: 40px;
+  }
+  .navbar {
+    padding: 20px 60px;
+  }
+}
+@media (min-width: 1440px) {
+  .menu {
+    gap: 60px;
+  }
+  .navbar {
+    padding: 20px 120px;
+  }
+}

@@ -1,0 +1,216 @@
+[
+    {
+        "id": "real-estate-platform",
+        "title": {
+            "en": "Real Estate Platform",
+            "ar": "منصة عقارات"
+        },
+        "description": {
+            "en": "A full-stack real estate platform that allows users to list, search, and manage properties. The platform includes authentication, advanced search filters, subscriptions, real-time notifications, and a role-based admin dashboard.",
+            "ar": "منصة عقارات متكاملة تتيح للمستخدمين إضافة العقارات والبحث عنها وإدارتها. تتضمن المنصة نظام تسجيل دخول، بحث متقدم، اشتراكات، إشعارات فورية، ولوحة تحكم بصلاحيات متعددة لإدارة المستخدمين والعقارات."
+        },
+        "problem": {
+            "en": "Build a scalable real estate platform where users can easily publish properties while administrators manage moderation, subscriptions, and platform data.",
+            "ar": "بناء منصة عقارات قابلة للتوسع تتيح للمستخدمين نشر العقارات بسهولة مع تمكين الإدارة من التحكم في الإشراف والاشتراكات وبيانات المنصة."
+        },
+        "features": {
+            "en": [
+                "Secure authentication with email verification and optional 2FA",
+                "Property listing with images, videos, and detailed information",
+                "Advanced property search with multiple filters",
+                "Role-based dashboard (User, Admin, SuperAdmin)",
+                "Real-time notifications using WebSockets",
+                "Media storage and management using Cloudinary"
+            ],
+            "ar": [
+                "نظام تسجيل دخول آمن مع تأكيد البريد الإلكتروني وإمكانية تفعيل 2FA",
+                "إضافة وإدارة العقارات مع الصور والفيديو",
+                "بحث متقدم باستخدام عدة فلاتر",
+                "لوحة تحكم بصلاحيات متعددة (مستخدم – مدير – مدير عام)",
+                "إشعارات فورية باستخدام WebSockets",
+                "إدارة الوسائط باستخدام Cloudinary"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Implementing real-time notifications between users and admins",
+                "Managing role-based permissions in the dashboard",
+                "Handling large media uploads efficiently",
+                "Designing advanced search filters with good performance"
+            ],
+            "ar": [
+                "تنفيذ نظام إشعارات فورية بين المستخدمين والإدارة",
+                "إدارة الصلاحيات المختلفة داخل لوحة التحكم",
+                "التعامل مع رفع الوسائط الكبيرة بكفاءة",
+                "تصميم نظام بحث متقدم مع الحفاظ على الأداء"
+            ]
+        },
+        "technologies": [
+            "Next.js",
+            "React",
+            "Prisma ORM",
+            "PostgreSQL",
+            "Auth.js",
+            "TailwindCSS",
+            "WebSockets",
+            "Cloudinary"
+        ],
+        "links": {
+            "github": "https://github.com/msatat-23/realestatesINsyria",
+            "live": "https://realestatesinsyriam.netlify.app/"
+        },
+        "images": [
+            "/images/realestates/1.png",
+            "/images/realestates/2.png",
+            "/images/realestates/3.png",
+            "/images/realestates/4.png",
+            "/images/realestates/5.png",
+            "/images/realestates/6.png",
+            "/images/realestates/7.png",
+            "/images/realestates/8.png",
+            "/images/realestates/9.png",
+            "/images/realestates/10.png",
+            "/images/realestates/11.png",
+            "/images/realestates/12.png",
+            "/images/realestates/13.png",
+            "/images/realestates/14.png",
+            "/images/realestates/15.png",
+            "/images/realestates/16.png",
+            "/images/realestates/17.png",
+            "/images/realestates/18.png",
+            "/images/realestates/19.png",
+            "/images/realestates/20.png",
+            "/images/realestates/21.png",
+            "/images/realestates/22.png",
+            "/images/realestates/23.png",
+            "/images/realestates/24.png",
+            "/images/realestates/25.png",
+            "/images/realestates/26.png",
+            "/images/realestates/27.png",
+            "/images/realestates/28.png",
+            "/images/realestates/29.png"
+        ]
+    },
+    {
+        "id": "restaurant-management-app",
+        "title": {
+            "en": "Restaurant Management App",
+            "ar": "تطبيق إدارة مطعم"
+        },
+        "description": {
+            "en": "A React-based restaurant ordering and management system that allows customers to browse products, add items to a cart, and place orders. Orders can either be sent to WhatsApp for takeaway requests or directly to the restaurant dashboard for in-house orders.",
+            "ar": "تطبيق لإدارة وطلب الطعام مبني باستخدام React يتيح للعملاء تصفح المنتجات وإضافتها إلى سلة المشتريات وإرسال الطلبات. يمكن إرسال الطلب عبر واتساب للطلبات الخارجية أو إلى لوحة التحكم للطلبات داخل المطعم."
+        },
+        "problem": {
+            "en": "The goal of this project was to create a simple and efficient digital ordering system for restaurants that allows customers to easily place orders while giving staff a dashboard to manage products, categories, and incoming orders.",
+            "ar": "الهدف من هذا المشروع هو إنشاء نظام طلبات رقمي بسيط وفعال للمطاعم يتيح للعملاء تقديم الطلبات بسهولة مع توفير لوحة تحكم لإدارة المنتجات والتصنيفات والطلبات."
+        },
+        "features": {
+            "en": [
+                "Browse products by categories with a clean and responsive interface",
+                "Cart system with item counter in the navigation bar",
+                "Add products to the cart and manage quantities",
+                "Send takeaway orders directly to WhatsApp",
+                "Send in-restaurant orders to the backend dashboard",
+                "Admin dashboard for managing products, categories, and staff users"
+            ],
+            "ar": [
+                "تصفح المنتجات حسب التصنيفات بواجهة نظيفة ومتجاوبة",
+                "نظام سلة مشتريات مع عداد للعناصر في شريط التنقل",
+                "إضافة المنتجات إلى السلة وإدارة الكميات",
+                "إرسال الطلبات الخارجية مباشرة عبر واتساب",
+                "إرسال الطلبات الداخلية إلى لوحة التحكم",
+                "لوحة تحكم للإدارة لإدارة المنتجات والتصنيفات والمستخدمين"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Designing a flexible cart system using React Context",
+                "Handling different order flows (WhatsApp orders vs dashboard orders)",
+                "Managing application state efficiently with custom hooks",
+                "Implementing loading skeletons for a smoother user experience"
+            ],
+            "ar": [
+                "تصميم نظام سلة مشتريات مرن باستخدام React Context",
+                "التعامل مع نوعين مختلفين من الطلبات (واتساب أو لوحة التحكم)",
+                "إدارة حالة التطبيق باستخدام Hooks مخصصة",
+                "تطبيق Skeleton loaders لتحسين تجربة المستخدم أثناء التحميل"
+            ]
+        },
+        "technologies": [
+            "React",
+            "React Router",
+            "Context API",
+            "Custom Hooks",
+            "TailwindCSS"
+        ],
+        "links": {
+            "github": "",
+            "live": "https://restaurant-teknova.netlify.app/"
+        },
+        "images": [
+            "/images/restaurant/1.png"
+        ]
+    },
+    {
+        "id": "syrian-platform",
+        "title": {
+            "en": "Syrian Educational Platform",
+            "ar": "المنصة التعليمية السورية"
+        },
+        "description": {
+            "en": "A React-based educational platform where students can access courses, follow learning paths, complete lessons and tests, and earn certificates. Trainers can create and manage courses, while users can also participate in volunteer projects, community forums, and track their progress through dashboards.",
+            "ar": "منصة تعليمية مبنية باستخدام React تتيح للطلاب الوصول إلى الدورات، واتباع مسارات تعلم منظمة، وإكمال الدروس والاختبارات والحصول على الشهادات. كما يمكن للمدربين إنشاء الدورات وإدارتها، ويستطيع المستخدمون أيضًا المشاركة في المشاريع التطوعية ومنتديات المجتمع ومتابعة تقدمهم من خلال لوحات التحكم."
+        },
+        "features": {
+            "en": [
+                "Course browsing and filtering",
+                "Course details with learning paths",
+                "Lesson viewing system",
+                "Interactive course tests",
+                "Test result evaluation",
+                "Course completion tracking",
+                "Course certificates",
+                "Course rating for trainers",
+                "Add new course functionality",
+                "Volunteer projects section",
+                "Community forum system",
+                "User dashboard with profile management",
+                "Student course progress tracking",
+                "Authentication system (login / register / password reset)"
+            ],
+            "ar": [
+                "تصفح الدورات مع إمكانية البحث والتصفية",
+                "عرض تفاصيل الدورة مع مسار التعلم",
+                "نظام عرض الدروس",
+                "اختبارات تفاعلية للدورات",
+                "عرض نتائج الاختبارات",
+                "تتبع تقدم الطالب في الدورة",
+                "إصدار شهادات إتمام الدورات",
+                "تقييم الدورة والمدرب",
+                "إضافة دورة جديدة",
+                "قسم المشاريع التطوعية",
+                "نظام المنتدى المجتمعي",
+                "لوحة تحكم للمستخدم مع إدارة الملف الشخصي",
+                "متابعة تقدم الطالب في الدورات",
+                "نظام تسجيل الدخول وإنشاء الحساب واستعادة كلمة المرور"
+            ]
+        },
+        "technologies": [
+            "React",
+            "React Router",
+            "Context API",
+            "Component-based architecture",
+            "Responsive Design",
+            "Modern UI/UX patterns",
+            "Form handling",
+            "State management",
+            "Reusable components"
+        ],
+        "images": [
+            "/images/syrianplatform/1.png"
+        ],
+        "github": "https://github.com/yourusername/syrian-platform",
+        "live": "https://your-live-demo.com"
+    }
+]

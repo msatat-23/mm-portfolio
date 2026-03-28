@@ -1,0 +1,17 @@
+.tech {
+  width: 60px;
+  object-fit: cover;
+}
+.techContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.h1 {
+  font-weight: 900;
+}
+@media (min-width:1024px) {
+    
+}

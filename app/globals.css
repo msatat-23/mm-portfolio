@@ -1,26 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg: #191919;
+  --color-nav-bg: rgba(25, 25, 25, 0.5);
+  --color-nav-border: #2a2a2a;
+  --color-sidebar-bg: #222222;
+  --color-settings-bg: #1b1b1b;
+  --color-card-bg: #363636;
+  --color-card: #cccccc;
+  --color-ntext: #a7a7a7;
+  --color-mtext: #d9d9d9;
+  --color-linear: linear-gradient(to right, #334155 0%, #3b5ca8 100%);
+  --color-htext: #cccccc;
+  --color-about-htext: #a6acc8;
+  --color-about-ptext: #a7a7a7;
+  --color-links: #ffffff;
+  --color-settings-icon: white;
+  --color-rights: #e0e0e0;
+  --color-h2: #ffd166;
+  --opacity-settings-icon: 0.4;
+  --transition-theme: 0.5s ease-in-out;
+  --font-poppins: "Poppins", sans-serif;
+  --all-dir: "ltr";
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-nav-bg: rgba(248, 248, 248, 0.5);
+  --color-nav-border: #e4e4e7;
+  --color-sidebar-bg: #f5f5f5;
+  --color-settings-bg: #ececec;
+  --color-card-bg: #ffffff;
+  --color-card: #666666;
+  --color-ntext: #666666;
+  --color-mtext: #42446e;
+  --color-htext: #42446e;
+  --color-about-htext: #42446e;
+  --color-about-ptext: #666666;
+  --color-links: #000000;
+  --color-settings-icon: #1f2937;
+  --color-rights: #333333;
+  --color-h2: #2c3e50;
+  --opacity-settings-icon: 0.7;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ntext);
+  transition:
+    background var(--transition-theme),
+    color var(--transition-theme);
+  padding: 0 15px;
+  font-family: var(--font-poppins);
+  font-size: 16px;
+}
+
+.card {
+  background: var(--color-card-bg);
+  color: var(--color-card);
+  transition: background var(--transition-theme);
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding: 0 60px;
+    font-size: 18px;
+  }
+}
+@media (min-width: 1440px) {
+  body {
+    padding: 0 160px;
+  }
 }

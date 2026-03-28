@@ -1,0 +1,18 @@
+.svg {
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+}
+.svg:hover {
+  transform: scale(1.1);
+}
+.path {
+  fill: var(--color-settings-icon);
+  opacity: var(--opacity-settings-icon);
+  transition: all 0.5s ease-in-out;
+}
+@media (min-width: 768px) {
+  .svg {
+    width: 34px;
+    height: 34px;
+  }
+}

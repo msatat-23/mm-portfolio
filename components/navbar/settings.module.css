@@ -1,0 +1,124 @@
+.dropdown {
+  position: absolute;
+  top: 30px;
+  width: 220px;
+  padding: 18px;
+  background-color: var(--color-settings-bg);
+  border: 1px solid var(--color-nav-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  transition:
+    background 0.5s ease-in-out,
+    color 0.5s ease-in-out,
+    border 0.5s ease-in-out;
+}
+.dropdown.left {
+  left: 20px;
+  right: auto;
+}
+.dropdown.right {
+  right: 20px;
+  left: auto;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.label {
+  font-size: 14px;
+  color: #9c9c9c;
+}
+.options {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+.options button {
+  flex: 1;
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid var(--color-nav-border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #d6d6d6;
+  transition: all 0.5s ease-in-out;
+}
+.langOptions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.langOptions button {
+  flex: 1;
+  padding: 4px 0;
+  background: transparent;
+  border: 1px solid var(--color-nav-border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #d6d6d6;
+  transition: all 0.5s ease-in-out;
+  font-size: 16px;
+}
+.langOptions button:hover {
+  border-color: #666;
+  background: #262626;
+}
+.lang {
+  box-shadow:
+    0 0 8px rgba(59, 130, 246, 0.6),
+    inset 0 0 6px rgba(59, 130, 246, 0.25);
+  border: 2px solid #3b82f6;
+}
+@media (min-width: 767px) {
+  .dropdown {
+    top: 40px;
+    right: 25px;
+  }
+  .dropdown.left {
+    left: 25px;
+    right: auto;
+  }
+  .dropdown.right {
+    right: 25px;
+    left: auto;
+  }
+  .label {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1023px) {
+  .dropdown {
+    top: 40px;
+    right: 55px;
+  }
+  .dropdown.left {
+    left: 55px;
+    right: auto;
+  }
+  .dropdown.right {
+    right: 55px;
+    left: auto;
+  }
+}
+@media (min-width: 1440px) {
+  .dropdown {
+    top: 45px;
+    right: 120px;
+  }
+  .dropdown.left {
+    left: 120px;
+    right: auto;
+  }
+  .dropdown.right {
+    right: 120px;
+    left: auto;
+  }
+}
