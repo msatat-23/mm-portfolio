@@ -22,10 +22,10 @@ import useSectionObserver from "@/hooks/useSectionObserver";
 const TechStack = () => {
 
     const { t } = useTranslation();
-    const { ref, isVisible } = useSectionObserver("techstack");
+    const { ref, hasEntered } = useSectionObserver("techstack");
 
 
-    return <div className={`${classes.container} ${isVisible ? classes.showContainerClass : ""}`}
+    return <div className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
         id="techstack"
         ref={ref}>
         <div className={classes.header}>

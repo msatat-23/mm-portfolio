@@ -36,7 +36,7 @@ const Navbar = () => {
         `${classes.link} ${active === "home" ? classes.active : ""}`,
         `${classes.link} ${active === "techstack" ? classes.active : ""}`,
         `${classes.link} ${active === "projects" ? classes.active : ""}`,
-        `${classes.link} ${active === "contact" && (pathname === "/" || pathname.startsWith("/#")) ? classes.active : ""}`,
+        `${classes.link} ${active === "contact" ? classes.active : ""}`,
         `${classes.link} ${active === "about" ? classes.active : ""}`,
     ];
 

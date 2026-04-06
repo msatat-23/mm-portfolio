@@ -3,6 +3,7 @@
   color: var(--color-ntext);
   padding: 60px 20px;
   scroll-margin-top: 100px;
+  will-change: opacity;
 }
 .container {
   max-width: 1100px;
