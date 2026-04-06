@@ -9,12 +9,12 @@ import useSectionObserver from "@/hooks/useSectionObserver";
 
 const Footer = () => {
 
-    const { ref, isVisible } = useSectionObserver("contact");
+    const { ref, hasEntered } = useSectionObserver("contact");
     const { t } = useTranslation();
 
 
 
-    return <footer className={`${classes.footer} ${isVisible ? classes.showContainerClass : ""}`}
+    return <footer className={`${classes.footer} ${hasEntered ? classes.showContainerClass : ""}`}
         id="footer"
         ref={ref}>
         <div className={classes.container}>
@@ -25,7 +25,7 @@ const Footer = () => {
                     </span>
                 </div>
                 <div className={classes.contact}>
-                    <span>+963 940 349 764</span>
+                    <span dir="ltr">+963 940 349 764</span>
                     <span>muhammad23.2026@gmail.com</span>
                 </div>
                 <div className={classes.social}>
@@ -59,3 +59,6 @@ const Footer = () => {
     </footer>
 };
 export default Footer;
+
+
+

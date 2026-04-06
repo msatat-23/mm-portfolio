@@ -7,6 +7,7 @@
   gap: 40px;
   scroll-margin-top: 100px;
   opacity: 0;
+  will-change: transform, opacity;
 }
 .header {
   width: 100%;
@@ -43,7 +44,7 @@
 @keyframes showContainer {
   0% {
     opacity: 0;
-    transform: translateY(50px);
+    transform: translateY(200px);
   }
   80% {
     opacity: 0.8;

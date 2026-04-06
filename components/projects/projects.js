@@ -8,11 +8,11 @@ import useSectionObserver from "@/hooks/useSectionObserver";
 const Projects = () => {
 
     const { t, i18n } = useTranslation();
-    const { ref, isVisible } = useSectionObserver("projects");
+    const { ref, hasEntered } = useSectionObserver("projects");
 
     const language = i18n.language;
 
-    return <div className={`${classes.container} ${isVisible ? classes.showContainerClass : ""}`}
+    return <div className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
         id="projects"
         ref={ref}>
         <div className={classes.header}>

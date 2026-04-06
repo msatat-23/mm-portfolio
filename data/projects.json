@@ -6,8 +6,8 @@
             "ar": "منصة عقارات"
         },
         "description": {
-            "en": "A full-stack real estate platform that allows users to list, search, and manage properties. The platform includes authentication, advanced search filters, subscriptions, real-time notifications, and a role-based admin dashboard.",
-            "ar": "منصة عقارات متكاملة تتيح للمستخدمين إضافة العقارات والبحث عنها وإدارتها. تتضمن المنصة نظام تسجيل دخول، بحث متقدم، اشتراكات، إشعارات فورية، ولوحة تحكم بصلاحيات متعددة لإدارة المستخدمين والعقارات."
+            "en": "A modern real estate platform interface that enables users to browse and manage property listings through a responsive user experience, featuring advanced authentication flows, multi-step property forms, dynamic search and filtering, real-time notifications using WebSocket, and a role-based admin dashboard with interactive data tables and analytics views.",
+            "ar": "واجهة منصة عقارية حديثة تتيح تصفح وإدارة العقارات عبر تجربة استخدام متجاوبة، مع نظام مصادقة متقدم، ونماذج متعددة المراحل لإضافة العقارات، وبحث وفلترة ديناميكي، وإشعارات فورية باستخدام WebSocket، بالإضافة إلى لوحة تحكم متعددة الصلاحيات تتضمن جداول تفاعلية ولوحات إحصائية."
         },
         "problem": {
             "en": "Build a scalable real estate platform where users can easily publish properties while administrators manage moderation, subscriptions, and platform data.",
@@ -98,8 +98,8 @@
             "ar": "تطبيق إدارة مطعم"
         },
         "description": {
-            "en": "A React-based restaurant ordering and management system that allows customers to browse products, add items to a cart, and place orders. Orders can either be sent to WhatsApp for takeaway requests or directly to the restaurant dashboard for in-house orders.",
-            "ar": "تطبيق لإدارة وطلب الطعام مبني باستخدام React يتيح للعملاء تصفح المنتجات وإضافتها إلى سلة المشتريات وإرسال الطلبات. يمكن إرسال الطلب عبر واتساب للطلبات الخارجية أو إلى لوحة التحكم للطلبات داخل المطعم."
+            "en": "A responsive restaurant ordering interface that allows users to browse categories and products, manage a dynamic shopping cart with instant UI updates, and complete orders smoothly. Includes an admin dashboard for adding, updating, and managing products with clean component architecture and intuitive management views.",
+            "ar": "واجهة تطبيق طلبات مطعم متجاوبة تتيح للمستخدمين تصفح التصنيفات والمنتجات، وإدارة سلة شراء ديناميكية بتحديث فوري للواجهة، وإتمام الطلبات بسلاسة. كما تتضمن لوحة تحكم لإضافة وتعديل وإدارة المنتجات مع تنظيم بنية المكونات وواجهات إدارة واضحة وسهلة الاستخدام."
         },
         "problem": {
             "en": "The goal of this project was to create a simple and efficient digital ordering system for restaurants that allows customers to easily place orders while giving staff a dashboard to manage products, categories, and incoming orders.",
@@ -159,8 +159,8 @@
             "ar": "المنصة التعليمية السورية"
         },
         "description": {
-            "en": "A React-based educational platform where students can access courses, follow learning paths, complete lessons and tests, and earn certificates. Trainers can create and manage courses, while users can also participate in volunteer projects, community forums, and track their progress through dashboards.",
-            "ar": "منصة تعليمية مبنية باستخدام React تتيح للطلاب الوصول إلى الدورات، واتباع مسارات تعلم منظمة، وإكمال الدروس والاختبارات والحصول على الشهادات. كما يمكن للمدربين إنشاء الدورات وإدارتها، ويستطيع المستخدمون أيضًا المشاركة في المشاريع التطوعية ومنتديات المجتمع ومتابعة تقدمهم من خلال لوحات التحكم."
+            "en": "An educational and community platform interface enabling students, trainers, and volunteers to manage courses, lessons, and activities through role-based dashboards. Features include progress tracking, certificate issuance, event scheduling, dynamic forms, and multi-channel notifications, all delivered with a clear and intuitive UI.",
+            "ar": "واجهة منصة تعليمية وتطوعية تتيح للطلاب والمدربين والمتطوعين إدارة الدورات والدروس والأنشطة عبر لوحات تحكم مخصصة لكل دور. تشمل المنصة متابعة التقدم، إصدار الشهادات، جدولة الفعاليات، إنشاء نماذج ديناميكية، وإرسال إشعارات متعددة القنوات، مع تقديم تجربة استخدام واضحة وسهلة التفاعل."
         },
         "features": {
             "en": [

@@ -1,52 +1,58 @@
 "use client";
-import { useActiveSection } from "@/contexts/active-context/useActiveSection";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useActiveSection } from "@/contexts/active-context/useActiveSection";
 
-const useSectionObserver = (id) => {
+export default function useSectionObserver(id) {
 
-    const pathName = usePathname();
-    const ref = useRef();
-    const [isVisible, setIsVisible] = useState(false);
+    const ref = useRef(null);
+    const [hasEntered, setHasEntered] = useState(false);
+
+    const pathname = usePathname();
 
     const { setActive } = useActiveSection();
 
     useEffect(() => {
-        const handleScroll = () => {
-            if (!(pathName === "/" || pathName.startsWith("/#"))) {
-                return;
-            }
-            if (window.scrollY < 300) {
-                setActive("home");
-            }
-        };
 
-        window.addEventListener("scroll", handleScroll);
+        if (pathname !== "/") return;
 
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, [pathName, setActive]);
+        const element = ref.current;
 
-    useEffect(() => {
+        if (!element) return;
+
+        if (typeof IntersectionObserver === "undefined") {
+            setHasEntered(true);
+            setActive(id);
+            return;
+        }
+
         const observer = new IntersectionObserver(
             ([entry]) => {
+
+                const ratio = entry.intersectionRatio;
+
                 if (entry.isIntersecting) {
-                    if (pathName === "/" || pathName.startsWith("/#")) {
-                        setIsVisible(true);
-                        setActive(id);
-                    }
+                    setHasEntered(true);
+                    setActive(id);
                 }
+
+                if (ratio > 0.5) {
+                    setActive(id);
+                }
+
             },
             {
-                threshold: [0.2, 0.8]
+                root: null,
+                threshold: Array.from({ length: 101 }, (_, i) => i / 100),
+                rootMargin: "-100px 0px -20% 0px",
             }
         );
 
-        if (ref.current) observer.observe(ref.current);
+        observer.observe(element);
 
         return () => observer.disconnect();
-    }, [id, setActive, pathName]);
 
-    return { ref, isVisible };
+    }, [id, pathname, setActive]);
 
-};
-export default useSectionObserver;
+    return { ref, hasEntered };
+}

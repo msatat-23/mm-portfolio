@@ -1,6 +1,7 @@
 "use client";
 import classes from "./homeHeader.module.css";
 import useSectionObserver from "@/hooks/useSectionObserver";
+import { useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 
 
@@ -8,10 +9,10 @@ import { Trans, useTranslation } from "react-i18next";
 const HomeHeader = () => {
 
     const { i18n } = useTranslation();
-    const { ref, isVisible } = useSectionObserver("home");
+    const { ref, hasEntered } = useSectionObserver("home");
 
     return (<div key={i18n.language}
-        className={`${classes.container} ${isVisible ? classes.showContainerClass : ""}`}
+        className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
         id="home"
         ref={ref}>
         <div className={classes.text}>

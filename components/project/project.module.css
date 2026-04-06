@@ -66,13 +66,13 @@
 @media (min-width: 768px) {
   .project {
     width: 350px;
-    height: 567px;
+    height: 620px;
   }
   .image {
     height: 260px;
   }
   .cardContent {
-    gap: 20px;
+    gap: 60px;
   }
   .projectInfo {
     gap: 12px;
