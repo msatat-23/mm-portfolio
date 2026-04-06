@@ -4,6 +4,7 @@
   padding: 60px 20px;
   scroll-margin-top: 100px;
   will-change: opacity;
+  opacity: 0;
 }
 .container {
   max-width: 1100px;
@@ -51,16 +52,16 @@
   font-family: "Inter", sans-serif;
 }
 .showContainerClass {
-  animation: showContainer 0.6s ease-in-out;
-  opacity: 1;
+  animation: showContainer 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
-
 @keyframes showContainer {
   0% {
     opacity: 0;
+    transform: translateY(30px);
   }
   100% {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 @media (min-width: 768px) {
