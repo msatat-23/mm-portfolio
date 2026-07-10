@@ -1,4 +1,5 @@
-"use client"
+"use client";
+
 import classes from "./techStack.module.css";
 import {
     HtmlIcon,
@@ -14,44 +15,61 @@ import {
     VscodeIcon,
     PostmanIcon,
     RestAPIIcon,
-    PostgreSQLIcon
+    PostgreSQLIcon,
 } from "../../icons/techStack";
 import { useTranslation } from "react-i18next";
-import useSectionObserver from "@/hooks/useSectionObserver";
+import useRevealOnScroll from "@/hooks/useRevealOnScroll";
+import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
+import mergeRefs from "@/utils/mergeRefs";
 
 const TechStack = () => {
 
     const { t } = useTranslation();
-    const { ref, hasEntered } = useSectionObserver("techstack");
 
+    const { ref: revealRef, hasEntered } = useRevealOnScroll(
+        {
+            threshold: 0.35,
+            once: true,
+        });
 
-    return <div className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
-        id="techstack"
-        ref={ref}>
-        <div className={classes.header}>
-            <h1 className={classes.title}>
-                {t("techstack")}
-            </h1>
-            <p className={classes.overview}>
-                {t("techstackOverview")}
-            </p>
-        </div>
-        <div className={classes.techStackGrid}>
-            <HtmlIcon />
-            <CssIcon />
-            <JavaScriptIcon />
-            <ReactIcon />
-            <NextJSIcon />
-            <NodeJSIcon />
-            <TypeScriptIcon />
-            <TailWindIcon />
-            <GitHubIcon />
-            <GitIcon />
-            <VscodeIcon />
-            <PostmanIcon />
-            <RestAPIIcon />
-            <PostgreSQLIcon />
-        </div>
-    </div>
+    const { ref: activeRef } = useActiveSectionObserver("techstack",
+        {
+            threshold: 0.35,
+            rootMargin: "-80px 0px -25% 0px",
+        });
+
+    const combinedRef = mergeRefs(revealRef, activeRef);
+
+    return (
+        <section
+            className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
+            id="techstack"
+            ref={combinedRef}>
+
+            <div className={classes.header}>
+                <h2 className={classes.title}>{t("techstack")}</h2>
+                <p className={classes.overview}>{t("techstackOverview")}</p>
+            </div>
+
+            <div className={classes.techStackGrid}>
+                <HtmlIcon />
+                <CssIcon />
+                <JavaScriptIcon />
+                <ReactIcon />
+                <NextJSIcon />
+                <NodeJSIcon />
+                <TypeScriptIcon />
+                <TailWindIcon />
+                <GitHubIcon />
+                <GitIcon />
+                <VscodeIcon />
+                <PostmanIcon />
+                <RestAPIIcon />
+                <PostgreSQLIcon />
+            </div>
+
+        </section>
+    );
 };
+
 export default TechStack;

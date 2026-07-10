@@ -26,7 +26,6 @@
   border-radius: 50%;
   align-self: center;
   padding: 5px;
-  border-radius: 50%;
   background: var(--color-linear);
   flex-shrink: 0;
 }

@@ -1,19 +1,16 @@
 "use client";
+
 import classes from "./navbar.module.css";
 import { Logo } from "@/icons/logo";
 import { MenuIcon } from "@/icons/menu";
 import Socials from "./socials";
 import Settings from "./setting";
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import useIsMobile from "@/hooks/useIsMobile";
 import { useTranslation } from "react-i18next";
 import { useActiveSection } from "@/contexts/active-context/useActiveSection";
 import "../../utils/i18n";
-
-
-
 
 const Navbar = () => {
 
@@ -24,13 +21,17 @@ const Navbar = () => {
     const { isMobile } = useIsMobile();
     const { t } = useTranslation();
 
-    const pathname = usePathname();
-
     useEffect(() => {
+
         if (!isMobile) {
             setShowMenu(false);
         }
+
     }, [isMobile]);
+
+    const closeMobileMenu = () => {
+        setShowMenu(false);
+    };
 
     const navClasses = [
         `${classes.link} ${active === "home" ? classes.active : ""}`,
@@ -40,56 +41,60 @@ const Navbar = () => {
         `${classes.link} ${active === "about" ? classes.active : ""}`,
     ];
 
-    useEffect(() => {
+    return (
+        <>
 
-        const links = document.querySelectorAll(`.${classes.link}`);
+            <div className={classes.navbar}>
 
-        const handleClick = (e) => {
-            e.target.blur();
-        };
+                <Logo />
 
-        links.forEach((link) => link.addEventListener("click", handleClick));
+                <div className={classes.rightWing}>
 
-        return () => {
-            links.forEach((link) => link.removeEventListener("click", handleClick));
-        };
-    }, []);
+                    <MenuIcon onClick={() => setShowMenu((prev) => !prev)} />
 
-    return <>
-        <div className={classes.navbar}>
-            <Logo />
-            <div className={classes.rightWing}>
-                <MenuIcon onClick={() => setShowMenu(prev => !prev)} />
-                <div className={`${classes.menu} ${showMenu ? classes.showMenu : ""}`}>
-                    <Link href="/#home" className={navClasses[0]}>
-                        {t("home")}
-                    </Link>
-                    <Link href="/#techstack" className={navClasses[1]}>
-                        {t("techstack")}
-                    </Link>
-                    <Link href="/#projects" className={navClasses[2]}>
-                        {t("projects")}
-                    </Link>
-                    <Link href="#footer" className={navClasses[3]}>
-                        {t("contact")}
-                    </Link>
-                    <Link href="/about" className={navClasses[4]}>
-                        {t("about")}
-                    </Link>
+                    <div className={`${classes.menu} ${showMenu ? classes.showMenu : ""}`}>
+
+                        <Link href="/#home" className={navClasses[0]} onClick={closeMobileMenu}>
+                            {t("home")}
+                        </Link>
+
+                        <Link href="/#techstack" className={navClasses[1]} onClick={closeMobileMenu}>
+                            {t("techstack")}
+                        </Link>
+
+                        <Link href="/#projects" className={navClasses[2]} onClick={closeMobileMenu}>
+                            {t("projects")}
+                        </Link>
+
+                        <Link href="/#contact" className={navClasses[3]} onClick={closeMobileMenu}>
+                            {t("contact")}
+                        </Link>
+
+                        <Link href="/about" className={navClasses[4]} onClick={closeMobileMenu}>
+                            {t("about")}
+                        </Link>
+
+                    </div>
+
+                    <Socials setOpen={setOpen} showSettings={true} />
+
                 </div>
-                <Socials setOpen={setOpen} showSettings={true} />
-            </div>
-            <Settings open={open} setOpen={setOpen} />
-        </div>
-        {
-            showMenu &&
-            <div className={classes.backdrop}
-                onClick={() => {
-                    setShowMenu(false);
-                }}
-            />
-        }
-    </>
-};
-export default Navbar;
 
+                <Settings open={open} setOpen={setOpen} />
+
+            </div>
+
+            {
+                showMenu && (
+                    <div
+                        className={classes.backdrop}
+                        onClick={() => {
+                            setShowMenu(false);
+                        }} />)
+            }
+
+        </>
+    );
+};
+
+export default Navbar;
