@@ -1,14 +1,18 @@
+import FallBack from "@/components/fallback/fallback";
 import classes from "./page.module.css";
 import HomeHeader from "@/components/homeHeader/homeHeader";
 import Projects from "@/components/projects/projects";
 import TechStack from "@/components/techStack/techStack";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
-    <div className={classes.page}>
-      <HomeHeader />
-      <TechStack />
-      <Projects />
-    </div>
+    <Suspense fallback={<FallBack />}>
+      <div className={classes.page}>
+        <HomeHeader />
+        <TechStack />
+        <Projects />
+      </div>
+    </Suspense>
   );
 }

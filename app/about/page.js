@@ -19,7 +19,7 @@ const About = () => {
 
     useEffect(() => {
         setActive("about");
-    }, []);
+    }, [setActive]);
 
     return <div className={classes.page}>
         <ScrollToTop />
