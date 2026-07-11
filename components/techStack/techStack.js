@@ -44,11 +44,18 @@ const TechStack = () => {
         <section
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
             id="techstack"
-            ref={combinedRef}>
+            ref={combinedRef}
+            aria-labelledby="techstack-title">
 
             <div className={classes.header}>
-                <h2 className={classes.title}>{t("techstack")}</h2>
-                <p className={classes.overview}>{t("techstackOverview")}</p>
+                <h2
+                    className={classes.title}
+                    id="techstack-title">
+                    {t("techstack")}
+                </h2>
+                <p className={classes.overview}>
+                    {t("techstackOverview")}
+                </p>
             </div>
 
             <div className={classes.techStackGrid}>

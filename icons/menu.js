@@ -1,13 +1,12 @@
 import classes from "./menu.module.css";
 
-export const MenuIcon = ({ size = 24, color = "#000000", onClick }) => {
+export const MenuIcon = ({ size = 24, color = "#000000" }) => {
     return (<svg width={size}
         height={size}
         viewBox={`0 0 24 24`}
         fill="none"
         className={classes.svg}
-        xmlns="http://www.w3.org/2000/svg"
-        onClick={onClick}>
+        xmlns="http://www.w3.org/2000/svg">
         <g clipPath="url(#clip0_4418_3746)">
             <path d="M3 7H21"
                 className={classes.path}

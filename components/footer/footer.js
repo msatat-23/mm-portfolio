@@ -62,7 +62,7 @@ const Footer = () => {
 
                 <div className={classes.bottom}>
 
-                    <nav className={classes.nav}>
+                    <nav className={classes.nav} aria-label="Footer navigation">
                         <Link href="/#home">{t("home")}</Link>
                         <Link href="/#techstack">{t("techstack")}</Link>
                         <Link href="/#projects">{t("projects")}</Link>

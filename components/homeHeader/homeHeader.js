@@ -32,11 +32,11 @@ const HomeHeader = () => {
             id="home"
             ref={combinedRef} >
 
-            <div className={classes.text}>
+            <h1 className={classes.text}>
                 <Trans
                     i18nKey="herotext"
                     components={{ br: <br />, span: <span className={classes.name} /> }} />
-            </div>
+            </h1>
 
             <Image
                 src="/images/avatar.png"

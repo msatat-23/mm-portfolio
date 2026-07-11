@@ -50,9 +50,19 @@ const Navbar = () => {
 
                 <div className={classes.rightWing}>
 
-                    <MenuIcon onClick={() => setShowMenu((prev) => !prev)} />
+                    <button
+                        type="button"
+                        onClick={() => setShowMenu((prev) => !prev)}
+                        aria-label={showMenu ? "Close menu" : "Open menu"}
+                        aria-expanded={showMenu}
+                        aria-controls="primary-navigation">
+                        <MenuIcon />
+                    </button>
 
-                    <div className={`${classes.menu} ${showMenu ? classes.showMenu : ""}`}>
+                    <nav
+                        className={`${classes.menu} ${showMenu ? classes.showMenu : ""}`}
+                        id="primary-navigation"
+                        aria-label="Primary navigation">
 
                         <Link href="/#home" className={navClasses[0]} onClick={closeMobileMenu}>
                             {t("home")}
@@ -74,7 +84,7 @@ const Navbar = () => {
                             {t("about")}
                         </Link>
 
-                    </div>
+                    </nav>
 
                     <Socials setOpen={setOpen} showSettings={true} />
 
@@ -85,12 +95,12 @@ const Navbar = () => {
             </div>
 
             {
-                showMenu && (
-                    <div
-                        className={classes.backdrop}
-                        onClick={() => {
-                            setShowMenu(false);
-                        }} />)
+                showMenu &&
+                <div
+                    className={classes.backdrop}
+                    onClick={() => {
+                        setShowMenu(false);
+                    }} />
             }
 
         </>
