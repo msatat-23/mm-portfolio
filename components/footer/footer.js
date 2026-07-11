@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
+import WhatsappLink from "../btns/whatsappLink";
 
 const Footer = () => {
 
@@ -19,19 +20,12 @@ const Footer = () => {
             once: true,
         });
 
-    const { ref: activeRef } = useActiveSectionObserver("contact",
-        {
-            threshold: 0.1,
-            rootMargin: "-80px 0px -20% 0px",
-        });
-
-    const combinedRef = mergeRefs(revealRef, activeRef);
 
     return (
         <footer
             className={`${classes.footer} ${hasEntered ? classes.showContainerClass : ""}`}
-            id="contact"
-            ref={combinedRef}>
+            id="footer"
+            ref={revealRef}>
 
             <div className={classes.container}>
 
@@ -50,6 +44,7 @@ const Footer = () => {
                         <a href="mailto:muhammad23.2026@gmail.com">
                             muhammad23.2026@gmail.com
                         </a>
+                        <WhatsappLink />
                     </div>
 
                     <div className={classes.social}>
