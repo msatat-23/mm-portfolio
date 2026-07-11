@@ -47,7 +47,17 @@ const resources = {
             linkedin: "LinkedIn",
             github: "GitHub",
             downloadcv: "Download CV",
-            repoavailable: "GitHub repository for each project available upon request"
+            repoavailable: "GitHub repository for each project available upon request",
+            contactSectionText: "If you have a project idea, freelance opportunity, or just want to connect, feel free to send me a message.",
+            directContact: "Direct Contact",
+            name: "Name",
+            yourName: "Your name",
+            email: "Email",
+            yourEmail: "Your email",
+            message: "Message",
+            yourMessage: "Write your message here...",
+            sendMessage: "Send Message",
+            contactMe: "Contact Me"
         }
     },
     ar: {
@@ -91,7 +101,17 @@ const resources = {
             linkedin: "LinkedIn",
             github: "GitHub",
             downloadcv: "تحميل السيرة الذاتية",
-            repoavailable: "مستودع GitHub لكل مشروع متاح عند الطلب"
+            repoavailable: "مستودع GitHub لكل مشروع متاح عند الطلب",
+            contactSectionText: "إذا كان لديك فكرة مشروع أو فرصة عمل حر أو ترغب فقط في التواصل، فلا تتردد في إرسال رسالة.",
+            directContact: "تواصل مباشر",
+            name: "الاسم",
+            yourName: "اسمك",
+            email: "البريد الإلكتروني",
+            yourEmail: "بريدك الإلكتروني",
+            message: "الرسالة",
+            yourMessage: "اكتب رسالتك هنا...",
+            sendMessage: "إرسال الرسالة",
+            contactMe: "تواصل معي"
         }
     }
 };

@@ -11,16 +11,52 @@ import "../utils/i18n";
 
 
 export const metadata = {
-  title: "Muhammad Msatat | React & Next.js Front-End Developer",
+  metadataBase: new URL("https://muhammad-msatat.netlify.app/"),
+  title: {
+    default: "Muhammad Msatat | Front-End Developer",
+    template: "%s | Muhammad Msatat",
+  },
   description:
-    "Explore the portfolio of Muhammad Msatat, a Front-End Developer building modern, responsive web applications using React.js, Next.js, and JavaScript.",
+    "Muhammad Msatat is a Front-End Developer building modern, responsive, and user-focused web applications with React, Next.js, and JavaScript.",
   keywords: [
     "Muhammad Msatat",
     "Front-End Developer",
     "React Developer",
     "Next.js Developer",
     "JavaScript Developer",
+    "Portfolio",
+    "Web Developer",
   ],
+  authors: [{ name: "Muhammad Msatat" }],
+  creator: "Muhammad Msatat",
+  publisher: "Muhammad Msatat",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Muhammad Msatat | Front-End Developer",
+    description:
+      "Portfolio of Muhammad Msatat, a Front-End Developer specializing in React, Next.js, and modern web interfaces.",
+    url: "https://muhammad-msatat.netlify.app/",
+    siteName: "Muhammad Msatat Portfolio",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/images/pic.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Muhammad Msatat Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muhammad Msatat | Front-End Developer",
+    description:
+      "Portfolio of Muhammad Msatat, a Front-End Developer specializing in React, Next.js, and modern web interfaces.",
+    images: ["/images/pic.jpg"],
+  },
   icons: {
     icon: "/icondark.svg",
   },
