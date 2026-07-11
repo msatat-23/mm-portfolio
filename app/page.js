@@ -8,11 +8,11 @@ import { Suspense } from "react";
 export default function Home() {
   return (
     <Suspense fallback={<FallBack />}>
-      <div className={classes.page}>
+      <main className={classes.page}>
         <HomeHeader />
         <TechStack />
         <Projects />
-      </div>
+      </main>
     </Suspense>
   );
 }

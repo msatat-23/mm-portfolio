@@ -25,52 +25,57 @@ const Settings = ({ open, setOpen }) => {
         return () => document.removeEventListener("mousedown", handler);
     }, []);
 
+
     const changeLanguage = async (lang) => {
         localStorage.setItem("lang", lang);
         await i18n.changeLanguage(lang);
-
-        const root = document.documentElement;
-
-        if (lang === "ar") {
-            root.setAttribute("dir", "rtl");
-        }
-        else {
-            root.setAttribute("dir", "ltr");
-        }
     };
 
     return <AnimatePresence>
         {
             open &&
             <motion.div
-                className={`${classes.dropdown} ${isRtl ? classes.left : classes.right}
-                `}
+                className={`${classes.dropdown} ${isRtl ? classes.left : classes.right}`}
                 initial={{ y: -40 }}
                 animate={{ y: 36, }}
                 transition={{ duration: 0.3 }}
                 exit={{ y: -50, opacity: 0 }}
-                ref={ref}
-            >
+                ref={ref}>
+
                 <div className={classes.section}>
+
                     <p className={classes.label}>{t("theme")}</p>
+
                     <div className={classes.options}>
                         <LightIcon />
                         <DarkIcon />
                     </div>
+
                 </div>
+
                 <div className={classes.section}>
+
                     <p className={classes.label}>{t("lang")}</p>
+
                     <div className={classes.langOptions}>
-                        <button className={`${language === "en" ? classes.lang : ""}`}
-                            onClick={() => { changeLanguage("en") }}>
+
+                        <button
+                            className={`${language === "en" ? classes.lang : ""}`}
+                            onClick={() => { changeLanguage("en") }}
+                            aria-pressed={language === "en"}>
                             EN
                         </button>
+
                         <button className={`${language === "ar" ? classes.lang : ""}`}
-                            onClick={() => { changeLanguage("ar") }} >
+                            onClick={() => { changeLanguage("ar") }}
+                            aria-pressed={language === "ar"}>
                             AR
                         </button>
+
                     </div>
+
                 </div>
+
             </motion.div>
         }
     </AnimatePresence>

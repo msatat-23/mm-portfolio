@@ -6,19 +6,34 @@ const InitLanguage = () => {
 
 
     useEffect(() => {
-        const savedLang = localStorage.getItem("lang");
+
+        const applyDocumentLanguage = (lang) => {
+            const root = document.documentElement;
+
+            root.setAttribute("lang", lang);
+            root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        };
 
         const initLang = async () => {
-            if (savedLang) {
-                await i18n.changeLanguage(savedLang);
-            }
-            if (savedLang === "ar") {
-                const root = document.documentElement;
-                root.setAttribute("dir", "rtl");
-            }
+
+            const savedLang = localStorage.getItem("lang");
+
+            await i18n.changeLanguage(savedLang);
+            applyDocumentLanguage(savedLang);
         };
 
         initLang();
+
+        const handleLanguageChange = (lang) => {
+            applyDocumentLanguage(lang);
+        };
+
+        i18n.on("languageChanged", handleLanguageChange);
+
+        return () => {
+            i18n.off("languageChanged", handleLanguageChange);
+        };
+
     }, []);
 
     return null;

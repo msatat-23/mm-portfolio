@@ -32,10 +32,15 @@ const Projects = () => {
         <section
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
             id="projects"
-            ref={combinedRef}>
+            ref={combinedRef}
+            aria-labelledby="projects-title">
 
             <div className={classes.header}>
-                <h2 className={classes.title}>{t("projects")}</h2>
+                <h2
+                    className={classes.title}
+                    id="projects-title">
+                    {t("projects")}
+                </h2>
                 <p className={classes.overview}>{t("projectsOverview")}</p>
             </div>
 
