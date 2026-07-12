@@ -8,7 +8,6 @@ import mergeRefs from "@/utils/mergeRefs";
 import { Trans, useTranslation } from "react-i18next";
 
 const HomeHeader = () => {
-
     const { i18n } = useTranslation();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
@@ -25,7 +24,6 @@ const HomeHeader = () => {
 
     const combinedRef = mergeRefs(revealRef, activeRef);
 
-
     return (
         <section
             key={i18n.language}
@@ -34,9 +32,14 @@ const HomeHeader = () => {
             ref={combinedRef}>
 
             <div className={classes.background3d} aria-hidden="true">
-                <div className={classes.orbOne} />
-                <div className={classes.orbTwo} />
-                <div className={classes.gridGlow} />
+                <div className={classes.ambientGlow} />
+                <div className={classes.gridPlane} />
+                <div className={classes.ringOne} />
+                <div className={classes.ringTwo} />
+                <div className={classes.panelOne} />
+                <div className={classes.panelTwo} />
+                <div className={classes.panelThree} />
+                <div className={classes.lightBeam} />
             </div>
 
             <div className={classes.content}>
