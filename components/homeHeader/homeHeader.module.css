@@ -1,4 +1,5 @@
 .container {
+  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -8,17 +9,105 @@
   scroll-margin-top: 100px;
   opacity: 0;
   will-change: transform, opacity;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: calc(100vh - 120px);
+  padding-top: 30px;
 }
+
+.background3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orbOne,
+.orbTwo,
+.gridGlow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: 0.55;
+}
+
+.orbOne {
+  width: 260px;
+  height: 260px;
+  top: 40px;
+  left: -40px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 92, 168, 0.35) 0%,
+    rgba(59, 92, 168, 0) 70%
+  );
+  animation: floatOne 8s ease-in-out infinite;
+}
+
+.orbTwo {
+  width: 320px;
+  height: 320px;
+  right: -60px;
+  bottom: 20px;
+  background: radial-gradient(
+    circle,
+    rgba(51, 65, 85, 0.35) 0%,
+    rgba(51, 65, 85, 0) 70%
+  );
+  animation: floatTwo 10s ease-in-out infinite;
+}
+
+.gridGlow {
+  width: 420px;
+  height: 420px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(55, 149, 233, 0.12) 0%,
+    rgba(55, 149, 233, 0) 72%
+  );
+  filter: blur(30px);
+}
+
+.content,
+.image {
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 760px;
+}
+
 .text {
   color: var(--color-mtext);
-  font-size: 20px;
-  font-weight: 900;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-family: var(--font-hero), var(--font-poppins), sans-serif;
 }
+
+html[lang="ar"] .text {
+  font-family: var(--font-cairo), sans-serif;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
 .name {
   background: var(--color-linear);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
 .image {
   width: 200px;
   height: 200px;
@@ -28,11 +117,16 @@
   padding: 5px;
   background: var(--color-linear);
   flex-shrink: 0;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
 }
+
 .showContainerClass {
   animation: showContainer 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   opacity: 1;
 }
+
 @keyframes showContainer {
   0% {
     opacity: 0;
@@ -43,28 +137,66 @@
     transform: translateY(0) scale(1);
   }
 }
+
+@keyframes floatOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -12px, 0);
+  }
+}
+
+@keyframes floatTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 14px, 0);
+  }
+}
+
 @media (min-width: 768px) {
   .container {
-    display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
+  }
+
+  .text {
+    font-size: 36px;
   }
 }
+
 @media (min-width: 1024px) {
   .text {
-    font-size: 26px;
+    font-size: 46px;
   }
+
   .image {
     width: 250px;
     height: 250px;
   }
+
+  .orbOne {
+    width: 320px;
+    height: 320px;
+  }
+
+  .orbTwo {
+    width: 380px;
+    height: 380px;
+  }
 }
+
 @media (min-width: 1440px) {
   .text {
-    font-size: 32px;
+    font-size: 56px;
   }
+
   .image {
     width: 300px;
     height: 300px;

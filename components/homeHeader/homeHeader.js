@@ -25,18 +25,28 @@ const HomeHeader = () => {
 
     const combinedRef = mergeRefs(revealRef, activeRef);
 
+
     return (
         <section
             key={i18n.language}
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
             id="home"
-            ref={combinedRef} >
+            ref={combinedRef}>
 
-            <h1 className={classes.text}>
-                <Trans
-                    i18nKey="herotext"
-                    components={{ br: <br />, span: <span className={classes.name} /> }} />
-            </h1>
+            <div className={classes.background3d} aria-hidden="true">
+                <div className={classes.orbOne} />
+                <div className={classes.orbTwo} />
+                <div className={classes.gridGlow} />
+            </div>
+
+            <div className={classes.content}>
+                <h1 className={classes.text}>
+                    <Trans
+                        i18nKey="herotext"
+                        components={{ br: <br />, span: <span className={classes.name} /> }}
+                    />
+                </h1>
+            </div>
 
             <Image
                 src="/images/avatar.png"

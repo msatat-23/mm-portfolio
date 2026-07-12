@@ -7,8 +7,25 @@ import { Suspense } from "react";
 import FallBack from "@/components/fallback/fallback";
 import InitLanguage from "@/components/initLanguage/initLanguage";
 import "../utils/i18n";
+import { Poppins, Cairo, Space_Grotesk } from "next/font/google";
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
+});
 
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-cairo",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-hero",
+});
 
 export const metadata = {
   metadataBase: new URL("https://muhammad-msatat.netlify.app/"),
@@ -64,7 +81,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" dir="ltr">
+    <html
+      lang="en"
+      dir="ltr"
+      className={`${poppins.variable} ${cairo.variable} ${spaceGrotesk.variable}`}
+    >
       <body>
         <Suspense fallback={<FallBack />}>
           <ActiveSectionContextProvider>
