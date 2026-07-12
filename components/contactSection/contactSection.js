@@ -1,16 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import classes from "./contactSection.module.css";
 import { useTranslation } from "react-i18next";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
-import WhatsappLink from "../btns/whatsappLink";
-import mergeRefs from "@/utils/mergeRefs";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
+import mergeRefs from "@/utils/mergeRefs";
+import WhatsappLink from "../btns/whatsappLink";
 
 const ContactSection = () => {
 
     const { t } = useTranslation();
-
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {
@@ -21,13 +21,83 @@ const ContactSection = () => {
     const { ref: activeRef } = useActiveSectionObserver("contact",
         {
             threshold: 0.1,
-            rootMargin: "-80px 0px -25% 0px",
+            rootMargin: "-80px 0px -20% 0px",
         });
 
     const combinedRef = mergeRefs(revealRef, activeRef);
 
-    const handleSubmit = (e) => {
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        message: "",
+    });
+
+    const [status, setStatus] = useState({
+        loading: false,
+        success: "",
+        error: "",
+    });
+
+    const handleChange = (e) => {
+
+        const { name, value } = e.target;
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+    };
+
+    const handleSubmit = async (e) => {
+
         e.preventDefault();
+
+        setStatus({
+            loading: true,
+            success: "",
+            error: "",
+        });
+
+        try {
+
+            const response = await fetch("/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Failed to send message.");
+            }
+
+            setStatus({
+                loading: false,
+                success: t("messageSentSuccess"),
+                error: "",
+            });
+
+            setFormData({
+                name: "",
+                email: "",
+                message: "",
+            });
+
+        } catch (error) {
+
+            setStatus({
+                loading: false,
+                success: "",
+                error: error.message || t("messageSentError"),
+            });
+
+        }
+
     };
 
     return (
@@ -35,22 +105,22 @@ const ContactSection = () => {
             id="contact"
             ref={combinedRef}
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
-            aria-labelledby="contact-form-title" >
+            aria-labelledby="contact-form-title">
 
             <div className={classes.header}>
                 <h2 id="contact-form-title" className={classes.title}>
                     {t("contactMe")}
                 </h2>
-                <p className={classes.subtitle}>
-                    {t("contactSectionText")}
-                </p>
+                <p className={classes.subtitle}>{t("contactSectionText")}</p>
             </div>
 
             <div className={classes.content}>
 
                 <div className={`card ${classes.infoCard}`}>
 
-                    <h3 className={classes.cardTitle}>{t("directContact")}</h3>
+                    <h3 className={classes.cardTitle}>
+                        {t("directContact")}
+                    </h3>
 
                     <div className={classes.quickLinks}>
 
@@ -77,7 +147,10 @@ const ContactSection = () => {
                             name="name"
                             type="text"
                             placeholder={t("yourName")}
-                            className={classes.input} />
+                            className={classes.input}
+                            value={formData.name}
+                            onChange={handleChange}
+                            required />
                     </div>
 
                     <div className={classes.field}>
@@ -87,7 +160,10 @@ const ContactSection = () => {
                             name="email"
                             type="email"
                             placeholder={t("yourEmail")}
-                            className={classes.input} />
+                            className={classes.input}
+                            value={formData.email}
+                            onChange={handleChange}
+                            required />
                     </div>
 
                     <div className={classes.field}>
@@ -97,12 +173,32 @@ const ContactSection = () => {
                             name="message"
                             rows="6"
                             placeholder={t("yourMessage")}
-                            className={classes.textarea} />
+                            className={classes.textarea}
+                            value={formData.message}
+                            onChange={handleChange}
+                            required />
                     </div>
 
-                    <button type="submit" className={classes.submitBtn}>
-                        {t("sendMessage")}
+                    <button type="submit" className={classes.submitBtn} disabled={status.loading}>
+                        {
+                            status.loading
+                                ? t("sendingMessage")
+                                : t("sendMessage")
+                        }
                     </button>
+
+                    {
+                        status.success &&
+                        <p className={classes.successMessage}>
+                            {status.success}
+                        </p>
+                    }
+                    {
+                        status.error &&
+                        <p className={classes.errorMessage}>
+                            {status.error}
+                        </p>
+                    }
 
                 </form>
 

@@ -6,8 +6,6 @@ import Link from "next/link";
 import Socials from "../navbar/socials";
 import { useTranslation } from "react-i18next";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
-import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
-import mergeRefs from "@/utils/mergeRefs";
 import WhatsappLink from "../btns/whatsappLink";
 
 const Footer = () => {

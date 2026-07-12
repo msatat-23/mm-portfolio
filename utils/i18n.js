@@ -57,7 +57,10 @@ const resources = {
             message: "Message",
             yourMessage: "Write your message here...",
             sendMessage: "Send Message",
-            contactMe: "Contact Me"
+            contactMe: "Contact Me",
+            messageSentSuccess: "Your message has been sent successfully.",
+            messageSentError: "Something went wrong. Please try again.",
+            sendingMessage: "Sending..."
         }
     },
     ar: {
@@ -68,7 +71,7 @@ const resources = {
             techstack: "التقنيات",
             projects: "المشاريع",
             contact: "تواصل معي",
-            herotext: "مرحبا، أنا <span>محمد مستت</span><br/> مطور Front-End باستخدام React<br/> أقوم بإنشاء تطبيقات ويب سريعة، متجاوبة، وممتعة.",
+            herotext: "مرحبًا، أنا <span>محمد مستت</span><br/>مطور واجهات أمامية باستخدام React<br/>أصمم وأبني تطبيقات ويب حديثة، سريعة، ومتجاوبة بتجربة استخدام احترافية.",
             livePreview: "معاينة مباشرة",
             projectsOverview: "مجموعة من المشاريع التي عملت عليها",
             techstackOverview: "الأدوات والتقنيات التي أستخدمها لبناء تطبيقات ويب حديثة.",
@@ -111,7 +114,10 @@ const resources = {
             message: "الرسالة",
             yourMessage: "اكتب رسالتك هنا...",
             sendMessage: "إرسال الرسالة",
-            contactMe: "تواصل معي"
+            contactMe: "تواصل معي",
+            messageSentSuccess: "تم إرسال رسالتك بنجاح.",
+            messageSentError: "حدث خطأ ما. حاول مرة أخرى.",
+            sendingMessage: "جارٍ الإرسال..."
         }
     }
 };

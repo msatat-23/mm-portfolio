@@ -1,3 +1,4 @@
+import WhatsappIcon from "@/icons/whatsapp";
 import classes from "./whatsappLink.module.css";
 
 
@@ -14,6 +15,7 @@ const WhatsappLink = () => {
         dir="ltr"
         className={classes.whatsAppLink}>
         WhatsApp
+        <WhatsappIcon />
     </a>
 
 };

@@ -2,7 +2,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px;
   scroll-margin-top: 100px;
   opacity: 0;
   will-change: transform, opacity;
@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-align: center;
 }
 
@@ -25,21 +25,21 @@
 
 .subtitle {
   color: var(--color-ntext);
-  max-width: 700px;
-  line-height: 1.8;
+  max-width: 650px;
+  line-height: 1.7;
 }
 
 .content {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
 }
 
 .infoCard,
 .form {
   border: 1px solid var(--color-nav-border);
-  border-radius: 22px;
-  padding: 26px;
+  border-radius: 18px;
+  padding: 22px;
   transition:
     border var(--transition-theme),
     background var(--transition-theme),
@@ -61,21 +61,24 @@
     rgba(255, 255, 255, 0.01) 100%
   );
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 8px 22px rgba(0, 0, 0, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .cardTitle {
   color: var(--color-htext);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .quickLinks {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .quickLink {
@@ -93,13 +96,13 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .field label {
   color: var(--color-htext);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14px;
   letter-spacing: 0.2px;
 }
 
@@ -113,10 +116,10 @@
     rgba(255, 255, 255, 0.015) 100%
   );
   color: var(--color-mtext);
-  border-radius: 16px;
-  padding: 16px 18px;
+  border-radius: 14px;
+  padding: 13px 15px;
   font: inherit;
-  line-height: 1.6;
+  line-height: 1.55;
   transition:
     border-color 0.25s ease,
     background 0.25s ease,
@@ -125,7 +128,7 @@
     color var(--transition-theme);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.015),
-    0 4px 14px rgba(0, 0, 0, 0.06);
+    0 3px 10px rgba(0, 0, 0, 0.05);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -146,27 +149,21 @@
   outline: none;
   border-color: #3795e9;
   box-shadow:
-    0 0 0 4px rgba(55, 149, 233, 0.14),
-    0 10px 24px rgba(55, 149, 233, 0.08);
+    0 0 0 4px rgba(55, 149, 233, 0.12),
+    0 8px 18px rgba(55, 149, 233, 0.07);
   transform: translateY(-1px);
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
 
 .textarea {
   resize: vertical;
-  min-height: 170px;
+  min-height: 135px;
 }
 
 .submitBtn {
   width: fit-content;
   border: none;
-  border-radius: 14px;
-  padding: 13px 24px;
+  border-radius: 12px;
+  padding: 11px 20px;
   background: linear-gradient(135deg, #3795e9 0%, #2563eb 100%);
   color: white;
   font: inherit;
@@ -174,16 +171,16 @@
   letter-spacing: 0.2px;
   cursor: pointer;
   transition:
-    transform 0.4s ease,
-    opacity 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.25s ease,
     box-shadow 0.25s ease;
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.22);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.2);
 }
 
 .submitBtn:hover {
   transform: translateY(-2px);
   opacity: 0.97;
-  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 14px 26px rgba(37, 99, 235, 0.24);
 }
 
 .submitBtn:active {
@@ -193,6 +190,26 @@
 .showContainerClass {
   animation: showContainer 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   opacity: 1;
+}
+
+.successMessage {
+  color: #22c55e;
+  font-weight: 600;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.errorMessage {
+  color: #ef4444;
+  font-weight: 600;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
 
 @keyframes showContainer {
@@ -213,18 +230,18 @@
 
   .infoCard,
   .form {
-    padding: 30px;
+    padding: 24px;
   }
 }
 
 @media (min-width: 1024px) {
   .container {
-    gap: 60px;
+    gap: 48px;
   }
 
   .content {
-    grid-template-columns: minmax(280px, 360px) 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 24px;
     align-items: start;
   }
 
@@ -233,15 +250,15 @@
   }
 
   .subtitle {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .field label {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .input,
   .textarea {
-    padding: 17px 20px;
+    padding: 14px 16px;
   }
 }
