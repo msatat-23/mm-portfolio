@@ -57,7 +57,10 @@ const resources = {
             message: "Message",
             yourMessage: "Write your message here...",
             sendMessage: "Send Message",
-            contactMe: "Contact Me"
+            contactMe: "Contact Me",
+            messageSentSuccess: "Your message has been sent successfully.",
+            messageSentError: "Something went wrong. Please try again.",
+            sendingMessage: "Sending..."
         }
     },
     ar: {
@@ -111,7 +114,10 @@ const resources = {
             message: "الرسالة",
             yourMessage: "اكتب رسالتك هنا...",
             sendMessage: "إرسال الرسالة",
-            contactMe: "تواصل معي"
+            contactMe: "تواصل معي",
+            messageSentSuccess: "تم إرسال رسالتك بنجاح.",
+            messageSentError: "حدث خطأ ما. حاول مرة أخرى.",
+            sendingMessage: "جارٍ الإرسال..."
         }
     }
 };
