@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 const Project = (
     {
+        id,
         image,
         title,
         description,
@@ -51,6 +52,19 @@ const Project = (
                                 {t("livePreview")}
                             </Link>
                             : <p className={classes.p}>{t("livePreviewNotAvailable")}</p>
+                    }
+                    {
+                        <Link
+                            className={classes.linkContainer}
+                            href={`/project-details/${id}`}>
+                            <Image
+                                src="/icons/viewDetails.svg"
+                                alt=""
+                                width={20}
+                                height={20}
+                                aria-hidden="true" />
+                            {t("viewDetails")}
+                        </Link>
                     }
                 </div>
 

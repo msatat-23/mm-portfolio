@@ -7,6 +7,7 @@ import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
 import WhatsappLink from "../btns/whatsappLink";
+import Min3DBackground from "../3DBackground/min3DBackground";
 
 const ContactSection = () => {
 
@@ -106,6 +107,8 @@ const ContactSection = () => {
             ref={combinedRef}
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
             aria-labelledby="contact-form-title">
+
+            <Min3DBackground />
 
             <div className={classes.header}>
                 <h2 id="contact-form-title" className={classes.title}>

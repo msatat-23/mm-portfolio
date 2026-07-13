@@ -21,6 +21,7 @@ import { useTranslation } from "react-i18next";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
+import ThreeDBackground from "../3DBackground/3DBackground";
 
 const TechStack = () => {
 
@@ -46,6 +47,8 @@ const TechStack = () => {
             id="techstack"
             ref={combinedRef}
             aria-labelledby="techstack-title">
+
+            <ThreeDBackground />
 
             <div className={classes.header}>
                 <h2
