@@ -7,6 +7,7 @@ import Project from "../project/project";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
+import Min3DBackground from "../3DBackground/min3DBackground";
 
 const Projects = () => {
 
@@ -35,6 +36,8 @@ const Projects = () => {
             ref={combinedRef}
             aria-labelledby="projects-title">
 
+            <Min3DBackground />
+
             <div className={classes.header}>
                 <h2
                     className={classes.title}
@@ -49,6 +52,7 @@ const Projects = () => {
                     projectData.map((project) => (
                         <Project
                             key={project.id}
+                            id={project.id}
                             image={project.images[0]}
                             title={project.title[language]}
                             description={project.description[language]}

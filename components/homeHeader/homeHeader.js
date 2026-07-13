@@ -6,6 +6,7 @@ import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
 import { Trans, useTranslation } from "react-i18next";
+import ThreeDBackground from "../3DBackground/3DBackground";
 
 const HomeHeader = () => {
     const { i18n } = useTranslation();
@@ -31,16 +32,7 @@ const HomeHeader = () => {
             id="home"
             ref={combinedRef}>
 
-            <div className={classes.background3d} aria-hidden="true">
-                <div className={classes.ambientGlow} />
-                <div className={classes.gridPlane} />
-                <div className={classes.ringOne} />
-                <div className={classes.ringTwo} />
-                <div className={classes.panelOne} />
-                <div className={classes.panelTwo} />
-                <div className={classes.panelThree} />
-                <div className={classes.lightBeam} />
-            </div>
+            <ThreeDBackground />
 
             <div className={classes.content}>
                 <h1 className={classes.text}>
