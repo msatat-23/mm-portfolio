@@ -4,6 +4,8 @@ import Image from "next/image";
 import classes from "./project.module.css";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import { LivePreviewIcon } from "@/icons/livePreview";
+import { ViewDetailsIcon } from "@/icons/viewDetails";
 
 const Project = (
     {
@@ -43,12 +45,7 @@ const Project = (
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open live preview for ${title}`}>
-                                <Image
-                                    src="/icons/livePreview.svg"
-                                    alt=""
-                                    width={20}
-                                    height={20}
-                                    aria-hidden="true" />
+                                <LivePreviewIcon />
                                 {t("livePreview")}
                             </Link>
                             : <p className={classes.p}>{t("livePreviewNotAvailable")}</p>
@@ -57,12 +54,7 @@ const Project = (
                         <Link
                             className={classes.linkContainer}
                             href={`/project-details/${id}`}>
-                            <Image
-                                src="/icons/viewDetails.svg"
-                                alt=""
-                                width={20}
-                                height={20}
-                                aria-hidden="true" />
+                            <ViewDetailsIcon />
                             {t("viewDetails")}
                         </Link>
                     }
