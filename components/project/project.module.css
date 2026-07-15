@@ -69,9 +69,15 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: inherit;
+  color: #fcfcfc;
   font-size: 14px;
   text-decoration: underline;
+  transition: 0.3s ease;
+}
+
+.linkContainer:hover {
+  color: #ffd166;
+  transform: translateX(-4px);
 }
 
 .p {
