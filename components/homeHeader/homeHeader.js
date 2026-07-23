@@ -8,8 +8,26 @@ import mergeRefs from "@/utils/mergeRefs";
 import { Trans, useTranslation } from "react-i18next";
 import ThreeDBackground from "../3DBackground/3DBackground";
 
+const nameColors = [
+    "#334155",
+    "#334258",
+    "#33445d",
+    "#334763",
+    "#344969",
+    "#344c70",
+    "#354f77",
+    "#35527e",
+    "#365586",
+    "#36588e",
+    "#375b96",
+    "#375e9e",
+    "#3861a5",
+    "#3963ab",
+    "#3b5ca8",
+];
+
 const HomeHeader = () => {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {
@@ -25,6 +43,10 @@ const HomeHeader = () => {
 
     const combinedRef = mergeRefs(revealRef, activeRef);
 
+    const name = t("heroName");
+    const words = name.split(" ");
+
+
     return (
         <section
             key={i18n.language}
@@ -35,12 +57,30 @@ const HomeHeader = () => {
             <ThreeDBackground />
 
             <div className={classes.content}>
-                <h1 className={classes.text}>
+                <div className={classes.text}>
+                    {t("heroHi")}
+                    <div className={classes.name}>
+                        {
+                            i18n.language === "en"
+                                ? [...name].map((char, index) =>
+                                    <span key={index} className={classes.enspan} style={{ "--i": `${index * 100}ms`, color: nameColors[index] }}>
+                                        {char === " " ? "\u00A0" : char}
+                                    </span>)
+                                : <span className={classes.arabicName}>
+                                    {
+                                        words.map((word, index) =>
+                                            <span key={index} className={classes.arspan} style={{ color: "#3b5ca8", "--i": `${(index + 1) * 250}ms` }}>
+                                                {word}
+                                                {index !== words.length - 1 && "\u00A0"}
+                                            </span>)
+                                    }
+                                </span>
+                        }
+                    </div>
                     <Trans
                         i18nKey="herotext"
-                        components={{ br: <br />, span: <span className={classes.name} /> }}
-                    />
-                </h1>
+                        components={{ br: <br />, div: <div className={classes.name} />, span: <span /> }} />
+                </div>
             </div>
 
             <Image
