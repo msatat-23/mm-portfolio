@@ -7,6 +7,7 @@ import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
 import { Trans, useTranslation } from "react-i18next";
 import ThreeDBackground from "../3DBackground/3DBackground";
+import { useEffect, useState } from "react";
 
 const nameColors = [
     "#334155",
@@ -27,6 +28,14 @@ const nameColors = [
 ];
 
 const HomeHeader = () => {
+
+
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
     const { t, i18n } = useTranslation();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
@@ -61,20 +70,23 @@ const HomeHeader = () => {
                     {t("heroHi")}
                     <div className={classes.name}>
                         {
-                            i18n.language === "en"
-                                ? [...name].map((char, index) =>
-                                    <span key={index} className={classes.enspan} style={{ "--i": `${index * 100}ms`, color: nameColors[index] }}>
-                                        {char === " " ? "\u00A0" : char}
-                                    </span>)
-                                : <span className={classes.arabicName}>
-                                    {
-                                        words.map((word, index) =>
-                                            <span key={index} className={classes.arspan} style={{ color: "#3b5ca8", "--i": `${(index + 1) * 250}ms` }}>
-                                                {word}
-                                                {index !== words.length - 1 && "\u00A0"}
-                                            </span>)
-                                    }
-                                </span>
+                            mounted &&
+                            (
+                                i18n.language === "en"
+                                    ? [...name].map((char, index) =>
+                                        <span key={index} className={classes.enspan} style={{ "--i": `${index * 100}ms`, color: nameColors[index] }}>
+                                            {char === " " ? "\u00A0" : char}
+                                        </span>)
+                                    : <span className={classes.arabicName}>
+                                        {
+                                            words.map((word, index) =>
+                                                <span key={index} className={classes.arspan} style={{ color: "#3b5ca8", "--i": `${(index + 1) * 250}ms` }}>
+                                                    {word}
+                                                    {index !== words.length - 1 && "\u00A0"}
+                                                </span>)
+                                        }
+                                    </span>
+                            )
                         }
                     </div>
                     <Trans
