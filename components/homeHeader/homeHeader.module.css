@@ -43,16 +43,6 @@
   background-clip: text;
   display: inline-block;
   opacity: 1;
-  animation: animatename 700ms linear forwards;
-}
-
-@keyframes animatename {
-  from {
-    letter-spacing: 0.2em;
-  }
-  to {
-    letter-spacing: -0.02em;
-  }
 }
 
 .arabicName {
@@ -77,14 +67,14 @@
 
 @keyframes animatear {
   0% {
-    transform: translateX(150px) translateY(-50px) scale(1.3) rotate(40deg);
+    transform: translateX(150px) translateY(-50px) scale(1.3) rotate(20deg);
     opacity: 0;
   }
   15% {
     opacity: 1;
   }
   80% {
-    transform: rotate(-30deg);
+    transform: rotate(-10deg);
   }
   100% {
     transform: translateX(0) translateY(0) scale(1) rotate(0deg);
