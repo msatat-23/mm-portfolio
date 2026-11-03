@@ -16,6 +16,21 @@ import {
     PostmanIcon,
     RestAPIIcon,
     PostgreSQLIcon,
+    NestJSIcon,
+    PrismaIcon,
+    RedisIcon,
+    ExpressIcon,
+    StripeIcon,
+    PayPalIcon,
+    SocketIOIcon,
+    FirebaseIcon,
+    CloudinaryIcon,
+    JWTIcon,
+    SwaggerIcon,
+    JestIcon,
+    VitestIcon,
+    ReduxIcon,
+    ReactQueryIcon,
 } from "../../icons/techStack";
 import { useTranslation } from "react-i18next";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
@@ -76,6 +91,21 @@ const TechStack = () => {
                 <PostmanIcon />
                 <RestAPIIcon />
                 <PostgreSQLIcon />
+                <NestJSIcon />
+                <PrismaIcon />
+                <RedisIcon />
+                <ExpressIcon />
+                <StripeIcon />
+                <PayPalIcon />
+                <SocketIOIcon />
+                <FirebaseIcon />
+                <CloudinaryIcon />
+                <JWTIcon />
+                <SwaggerIcon />
+                <JestIcon />
+                <VitestIcon />
+                <ReduxIcon />
+                <ReactQueryIcon />
             </div>
 
         </section>

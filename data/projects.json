@@ -1,5 +1,570 @@
 [
     {
+        "id": "israway",
+        "title": {
+            "en": "Isra Way: Bus Ticket Booking Platform",
+            "ar": "إسراء واي: منصة حجز تذاكر الحافلات"
+        },
+        "description": {
+            "en": "A complete trip-booking and transport-operations platform made of three applications: a NestJS API with 144 endpoints, a staff dashboard with 25+ screens, and a bilingual Arabic/English customer website for trip search, booking, wallet top-up and QR tickets.",
+            "ar": "منصة متكاملة لحجز الرحلات وإدارة عمليات النقل تتكون من ثلاثة تطبيقات: واجهة NestJS API تضم 144 نقطة نهاية، ولوحة تحكم للموظفين بأكثر من 25 شاشة، وموقع للعملاء ثنائي اللغة بالعربية والإنجليزية للبحث عن الرحلات والحجز وشحن المحفظة وتذاكر QR."
+        },
+        "problem": {
+            "en": "Give a transport company one system for selling seats online and running daily operations, with payments, wallets and seat availability that stay correct when many people book at once.",
+            "ar": "تمكين شركة نقل من إدارة بيع المقاعد عبر الإنترنت والعمليات اليومية في نظام واحد، مع مدفوعات ومحافظ وتوفر مقاعد يبقى دقيقاً حتى عند الحجز المتزامن من عدة أشخاص."
+        },
+        "features": {
+            "en": [
+                "Trip search, guest or registered booking, passenger details and QR tickets on a bilingual Arabic/English website with RTL support",
+                "Wallet with a transaction ledger, top-ups, idempotency controls and refunds for eligible bookings",
+                "9 payment gateways, including Stripe and PayPal, with provider-specific webhook verification",
+                "Temporary seat holds for unpaid bookings that expire automatically and release the seats",
+                "4 staff roles with 40+ fine-grained permissions, plus a separate driver client",
+                "Staff dashboard with 25+ screens for trips, schedules, buses, offices, bookings, payments, discounts and exportable reports"
+            ],
+            "ar": [
+                "البحث عن الرحلات والحجز كضيف أو كمستخدم مسجل وإدخال بيانات الركاب وتذاكر QR عبر موقع ثنائي اللغة بالعربية والإنجليزية مع دعم الاتجاه من اليمين إلى اليسار",
+                "محفظة مع سجل معاملات وشحن رصيد وآليات منع التكرار واسترداد المبالغ للحجوزات المؤهلة",
+                "9 بوابات دفع، منها Stripe وPayPal، مع التحقق من Webhook الخاص بكل مزود",
+                "حجز مؤقت للمقاعد في الحجوزات غير المدفوعة ينتهي تلقائياً ويحرر المقاعد",
+                "4 أدوار للموظفين مع أكثر من 40 صلاحية دقيقة، إضافة إلى تطبيق مستقل للسائقين",
+                "لوحة تحكم للموظفين بأكثر من 25 شاشة لإدارة الرحلات والجداول والحافلات والمكاتب والحجوزات والمدفوعات والخصومات وتقارير قابلة للتصدير"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Keeping seat capacity correct under concurrent bookings with database transactions and conditional updates",
+                "Releasing unpaid seat holds automatically without ever selling a seat twice",
+                "Settling payments safely from nine providers, each with its own webhook signature format",
+                "Designing a permission model fine-grained enough for different staff roles, enforced on the API and reflected in the dashboard"
+            ],
+            "ar": [
+                "الحفاظ على دقة سعة المقاعد عند الحجوزات المتزامنة باستخدام معاملات قاعدة البيانات والتحديثات الشرطية",
+                "تحرير المقاعد المحجوزة مؤقتاً وغير المدفوعة تلقائياً دون بيع المقعد مرتين",
+                "تسوية المدفوعات بأمان من تسعة مزودين لكل منهم صيغة توقيع Webhook مختلفة",
+                "تصميم نظام صلاحيات دقيق يناسب أدوار الموظفين المختلفة، يُفرض في الـAPI وينعكس في لوحة التحكم"
+            ]
+        },
+        "technologies": [
+            "NestJS",
+            "Next.js",
+            "React (Vite)",
+            "TypeScript",
+            "PostgreSQL",
+            "Prisma",
+            "Stripe",
+            "PayPal",
+            "TanStack Query",
+            "next-intl"
+        ],
+        "links": {
+            "github": "",
+            "live": "https://israaway.com"
+        },
+        "images": [
+            "/images/israway/2.png",
+            "/images/israway/3.png",
+            "/images/israway/4.png",
+            "/images/israway/5.png",
+            "/images/israway/6.png",
+            "/images/israway/7.png",
+            "/images/israway/8.png",
+            "/images/israway/9.png",
+            "/images/israway/10.png",
+            "/images/israway/11.png",
+            "/images/israway/12.png",
+            "/images/israway/13.png",
+            "/images/israway/14.png",
+            "/images/israway/15.png",
+            "/images/israway/16.png",
+            "/images/israway/17.png",
+            "/images/israway/18.png",
+            "/images/israway/19.png",
+            "/images/israway/20.png",
+            "/images/israway/21.png",
+            "/images/israway/22.png",
+            "/images/israway/23.png",
+            "/images/israway/24.png",
+            "/images/israway/25.png",
+            "/images/israway/26.png",
+            "/images/israway/27.png",
+            "/images/israway/28.png",
+            "/images/israway/29.png",
+            "/images/israway/30.png",
+            "/images/israway/31.png",
+            "/images/israway/32.png",
+            "/images/israway/33.png",
+            "/images/israway/34.png"
+        ]
+    },
+    {
+        "id": "beauty-map",
+        "title": {
+            "en": "Beauty Map: Salon Booking Platform (Backend)",
+            "ar": "بيوتي ماب: منصة حجز الصالونات (الواجهة الخلفية)"
+        },
+        "description": {
+            "en": "The backend of a beauty-services marketplace: a NestJS API with 240+ endpoints and 35 data models serving two Flutter apps and an admin dashboard, with bookings, Stripe subscriptions and Connect payouts, wallets and loyalty points.",
+            "ar": "الواجهة الخلفية لسوق خدمات التجميل: واجهة NestJS API تضم أكثر من 240 نقطة نهاية و35 نموذج بيانات، تخدم تطبيقي Flutter ولوحة تحكم إدارية، وتشمل الحجوزات واشتراكات Stripe ودفعات Connect والمحافظ ونقاط الولاء."
+        },
+        "problem": {
+            "en": "Connect customers with salons in one marketplace where bookings, payments, payouts and loyalty rewards stay accurate, and where customers, salons and platform admins each get the tools they need.",
+            "ar": "ربط العملاء بالصالونات في سوق واحد تبقى فيه الحجوزات والمدفوعات والتحويلات ومكافآت الولاء دقيقة، ويحصل فيه العملاء والصالونات ومديرو المنصة على الأدوات التي يحتاجونها."
+        },
+        "features": {
+            "en": [
+                "Separate customer, salon and admin APIs covering discovery, location-aware search, services, offers, reviews and favorites",
+                "Booking workflows linked to salon teams and services",
+                "Stripe subscriptions for salons and Stripe Connect payouts, with signature-verified webhooks",
+                "Wallets and withdrawals, plus a loyalty system with points ledgers, QR scans and rewards",
+                "Admin permission model with a superadmin override",
+                "Push notifications through Firebase, deep links and QR workflows for the mobile apps",
+                "Sign-in with password, phone OTP, Google or Apple"
+            ],
+            "ar": [
+                "واجهات API مستقلة للعملاء والصالونات والإدارة تشمل الاستكشاف والبحث حسب الموقع والخدمات والعروض والتقييمات والمفضلة",
+                "مسارات حجز مرتبطة بفرق الصالونات وخدماتها",
+                "اشتراكات Stripe للصالونات ودفعات Stripe Connect مع Webhooks موثقة بالتوقيع",
+                "محافظ وطلبات سحب، مع نظام ولاء يشمل سجلات النقاط ومسح QR والمكافآت",
+                "نظام صلاحيات للإدارة مع صلاحية شاملة للمدير العام",
+                "إشعارات فورية عبر Firebase وروابط عميقة ومسارات QR لتطبيقات الجوال",
+                "تسجيل الدخول بكلمة المرور أو رمز OTP للهاتف أو Google أو Apple"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Preventing double-spending and double-booking with explicit transactions and row-level locks on balance and booking updates",
+                "Modelling a three-sided marketplace (customers, salons, admins) with 35 related models and 70 evolving migrations",
+                "Integrating Stripe subscriptions and Connect payouts with verified webhooks",
+                "Serving two mobile apps and an admin dashboard from one consistent API"
+            ],
+            "ar": [
+                "منع الإنفاق المزدوج والحجز المزدوج باستخدام معاملات صريحة وقفل على مستوى الصفوف عند تحديث الأرصدة والحجوزات",
+                "نمذجة سوق ثلاثي الأطراف (عملاء وصالونات وإدارة) بـ35 نموذجاً مترابطاً و70 مجلد ترحيل متطور",
+                "دمج اشتراكات Stripe ودفعات Connect مع Webhooks موثقة",
+                "خدمة تطبيقي جوال ولوحة تحكم من واجهة API واحدة متسقة"
+            ]
+        },
+        "technologies": [
+            "NestJS",
+            "TypeScript",
+            "PostgreSQL",
+            "Prisma",
+            "Stripe",
+            "Firebase",
+            "Swagger",
+            "Jest",
+            "Supertest"
+        ],
+        "links": {
+            "github": "",
+            "live": "https://beautymap.nmo.business"
+        },
+        "images": [
+            "/images/beauty-map/2.png",
+            "/images/beauty-map/3.png",
+            "/images/beauty-map/4.png",
+            "/images/beauty-map/5.png",
+            "/images/beauty-map/6.png",
+            "/images/beauty-map/7.png",
+            "/images/beauty-map/8.png",
+            "/images/beauty-map/9.png",
+            "/images/beauty-map/10.png",
+            "/images/beauty-map/11.png",
+            "/images/beauty-map/12.png",
+            "/images/beauty-map/13.png",
+            "/images/beauty-map/14.png",
+            "/images/beauty-map/15.png",
+            "/images/beauty-map/16.png",
+            "/images/beauty-map/17.png",
+            "/images/beauty-map/18.png",
+            "/images/beauty-map/19.png",
+            "/images/beauty-map/20.png",
+            "/images/beauty-map/21.png",
+            "/images/beauty-map/22.png",
+            "/images/beauty-map/23.png",
+            "/images/beauty-map/24.png",
+            "/images/beauty-map/25.png",
+            "/images/beauty-map/26.png",
+            "/images/beauty-map/27.png",
+            "/images/beauty-map/28.png",
+            "/images/beauty-map/29.png",
+            "/images/beauty-map/30.png",
+            "/images/beauty-map/31.png",
+            "/images/beauty-map/32.png",
+            "/images/beauty-map/33.png",
+            "/images/beauty-map/34.png",
+            "/images/beauty-map/35.png",
+            "/images/beauty-map/36.png",
+            "/images/beauty-map/37.png",
+            "/images/beauty-map/38.png",
+            "/images/beauty-map/39.png",
+            "/images/beauty-map/40.png",
+            "/images/beauty-map/41.png",
+            "/images/beauty-map/42.png",
+            "/images/beauty-map/43.png",
+            "/images/beauty-map/44.png",
+            "/images/beauty-map/45.png",
+            "/images/beauty-map/46.png",
+            "/images/beauty-map/47.png",
+            "/images/beauty-map/48.png",
+            "/images/beauty-map/49.png",
+            "/images/beauty-map/50.png",
+            "/images/beauty-map/51.png",
+            "/images/beauty-map/52.png",
+            "/images/beauty-map/53.png",
+            "/images/beauty-map/54.png",
+            "/images/beauty-map/55.png",
+            "/images/beauty-map/56.png",
+            "/images/beauty-map/57.png",
+            "/images/beauty-map/58.png",
+            "/images/beauty-map/59.png",
+            "/images/beauty-map/60.png",
+            "/images/beauty-map/61.png",
+            "/images/beauty-map/62.png",
+            "/images/beauty-map/63.png",
+            "/images/beauty-map/64.png",
+            "/images/beauty-map/65.png",
+            "/images/beauty-map/66.png",
+            "/images/beauty-map/67.png",
+            "/images/beauty-map/68.png",
+            "/images/beauty-map/69.png",
+            "/images/beauty-map/70.png",
+            "/images/beauty-map/71.png",
+            "/images/beauty-map/72.png",
+            "/images/beauty-map/73.png",
+            "/images/beauty-map/74.png",
+            "/images/beauty-map/75.png",
+            "/images/beauty-map/76.png",
+            "/images/beauty-map/77.png",
+            "/images/beauty-map/78.png",
+            "/images/beauty-map/79.png",
+            "/images/beauty-map/80.png",
+            "/images/beauty-map/81.png",
+            "/images/beauty-map/82.png",
+            "/images/beauty-map/83.png",
+            "/images/beauty-map/84.png"
+        ]
+    },
+    {
+        "id": "folio",
+        "title": {
+            "en": "Folio: Secure Document Sharing",
+            "ar": "فوليو: مشاركة المستندات بأمان"
+        },
+        "description": {
+            "en": "A document vault with per-user READ/WRITE sharing and anonymous public links, built as a NestJS API and a Next.js web app. Links can expire, be password-protected and be capped by download count, and every action goes into an append-only audit log.",
+            "ar": "خزنة مستندات مع مشاركة لكل مستخدم بصلاحيتي القراءة والكتابة وروابط عامة مجهولة، مبنية بواجهة NestJS API وتطبيق ويب Next.js. يمكن أن تنتهي صلاحية الروابط أو تُحمى بكلمة مرور أو تُقيَّد بعدد مرات التنزيل، ويُسجَّل كل إجراء في سجل تدقيق لا يقبل التعديل."
+        },
+        "problem": {
+            "en": "Let people store documents privately and share them with exactly the access they intend, with limits that hold even when many downloads happen at the same moment.",
+            "ar": "تمكين المستخدمين من حفظ مستنداتهم بخصوصية ومشاركتها بالصلاحيات التي يقصدونها فقط، مع حدود تبقى سارية حتى عند حدوث عدة تنزيلات في اللحظة نفسها."
+        },
+        "features": {
+            "en": [
+                "Per-user sharing with READ or WRITE permission, expiry and per-recipient download caps",
+                "Public links with optional password, expiry, download cap, revocation and regeneration",
+                "Atomic download quotas using conditional SQL updates and a consistent row-lock order",
+                "Session-bound CSRF protection, HttpOnly __Host- cookies, exact-origin CORS and server-side session revocation",
+                "Append-only audit log enforced by a PostgreSQL trigger, with redacted read APIs",
+                "65+ automated tests, including concurrent-download race tests against a real PostgreSQL database"
+            ],
+            "ar": [
+                "مشاركة لكل مستخدم بصلاحية قراءة أو كتابة مع تاريخ انتهاء وحد تنزيل لكل مستلم",
+                "روابط عامة مع كلمة مرور اختيارية وتاريخ انتهاء وحد تنزيل وإمكانية الإلغاء وإعادة الإنشاء",
+                "حصص تنزيل ذرية باستخدام تحديثات SQL شرطية وترتيب ثابت لقفل الصفوف",
+                "حماية CSRF مرتبطة بالجلسة وكوكيز HttpOnly من نوع __Host- وCORS بأصل محدد بدقة وإلغاء الجلسات من الخادم",
+                "سجل تدقيق لا يقبل التعديل مفروض عبر Trigger في PostgreSQL، مع واجهات قراءة تُخفي البيانات الحساسة",
+                "أكثر من 65 اختباراً آلياً، تشمل اختبارات سباق التنزيلات المتزامنة على قاعدة PostgreSQL حقيقية"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Granting the last allowed download exactly once when requests arrive in parallel",
+                "Binding CSRF tokens to both a seed cookie and the session so they cannot be replayed across sessions",
+                "Making the audit trail tamper-resistant at the database level while hiding details from users who should not see them",
+                "Re-validating password and token versions under the row lock so checks stay valid"
+            ],
+            "ar": [
+                "منح آخر تنزيل مسموح مرة واحدة فقط عند وصول الطلبات بالتوازي",
+                "ربط رموز CSRF بكوكي أولي وبالجلسة معاً حتى لا يمكن إعادة استخدامها بين الجلسات",
+                "جعل سجل التدقيق مقاوماً للتلاعب على مستوى قاعدة البيانات مع إخفاء التفاصيل عمن لا يحق له رؤيتها",
+                "إعادة التحقق من إصدارات كلمة المرور والرموز تحت قفل الصف لتبقى الفحوصات صحيحة"
+            ]
+        },
+        "technologies": [
+            "NestJS",
+            "Next.js",
+            "TypeScript",
+            "PostgreSQL",
+            "Prisma",
+            "TanStack Query",
+            "Vitest",
+            "Supertest"
+        ],
+        "links": {
+            "github": "",
+            "live": ""
+        },
+        "images": [
+            "/images/folio/1.png"
+        ]
+    },
+    {
+        "id": "youth-bank",
+        "title": {
+            "en": "Youth Bank: Events & Conferences Platform",
+            "ar": "Youth Bank: منصة الفعاليات والمؤتمرات"
+        },
+        "description": {
+            "en": "An events and conferences platform: a NestJS API with 50 endpoints and a Next.js admin dashboard with 10 screens for managing events, registrations, organization requests, users, notifications and support messages.",
+            "ar": "منصة للفعاليات والمؤتمرات: واجهة NestJS API تضم 50 نقطة نهاية ولوحة تحكم إدارية بـNext.js من 10 شاشات لإدارة الفعاليات والتسجيلات وطلبات التنظيم والمستخدمين والإشعارات ورسائل الدعم."
+        },
+        "problem": {
+            "en": "Give an organization one place to publish events, let visitors and registered users sign up, and let admins run the whole lifecycle without overbooking seats.",
+            "ar": "منح المؤسسة مكاناً واحداً لنشر الفعاليات، يتيح للزوار والمستخدمين المسجلين التسجيل فيها، ويمكّن المسؤولين من إدارة دورة حياتها كاملة دون حجز مقاعد زائدة."
+        },
+        "features": {
+            "en": [
+                "Event lifecycle: create, publish, hide, end and cancel, with image uploads",
+                "Registration and cancellation with capacity and remaining-seat checks",
+                "Race-free event seat registration using serializable database transactions",
+                "Server-side sessions stored in PostgreSQL and delivered through HttpOnly cookies",
+                "Organization-request workflow with admin review, status tracking and configurable request types",
+                "Admin dashboard with KPIs, attendee views, CSV export, notifications and support replies"
+            ],
+            "ar": [
+                "دورة حياة الفعالية: إنشاء ونشر وإخفاء وإنهاء وإلغاء مع رفع الصور",
+                "التسجيل وإلغاء التسجيل مع التحقق من السعة والمقاعد المتبقية",
+                "تسجيل في مقاعد الفعاليات دون تعارض باستخدام معاملات Serializable في قاعدة البيانات",
+                "جلسات من جهة الخادم مخزنة في PostgreSQL ومرسلة عبر كوكيز HttpOnly",
+                "مسار طلبات التنظيم مع مراجعة المسؤول وتتبع الحالة وأنواع طلبات قابلة للإعداد",
+                "لوحة تحكم بمؤشرات أداء وعرض للحاضرين وتصدير CSV وإشعارات وردود على رسائل الدعم"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Preventing overbooking when many users register for the last seats at the same moment",
+                "Choosing server-side sessions over browser-stored tokens for authentication",
+                "Connecting a dashboard to many resource types through a consistent API layer and TanStack Query hooks"
+            ],
+            "ar": [
+                "منع الحجز الزائد عندما يسجل عدة مستخدمين على آخر المقاعد في اللحظة نفسها",
+                "اختيار الجلسات من جهة الخادم بدلاً من الرموز المخزنة في المتصفح للمصادقة",
+                "ربط لوحة التحكم بأنواع كثيرة من الموارد عبر طبقة API متسقة وHooks من TanStack Query"
+            ]
+        },
+        "technologies": [
+            "NestJS",
+            "Next.js",
+            "React",
+            "TypeScript",
+            "PostgreSQL",
+            "Prisma",
+            "Tailwind CSS",
+            "TanStack Query",
+            "Swagger"
+        ],
+        "links": {
+            "github": "",
+            "live": ""
+        },
+        "images": [
+            "/images/youth-bank/1.png"
+        ]
+    },
+    {
+        "id": "agentoos",
+        "title": {
+            "en": "agentoOS: AI Agent Platform",
+            "ar": "agentoOS: منصة وكلاء الذكاء الاصطناعي"
+        },
+        "description": {
+            "en": "An AI agent platform where Claude can chat, remember and act. I built the platform apart from its third-party tool integrations, including the Claude agent runtime, long-conversation memory, the admin dashboard and Stripe credit-plan billing.",
+            "ar": "منصة وكلاء ذكاء اصطناعي يمكن لـClaude فيها المحادثة والتذكر وتنفيذ الإجراءات. بنيت المنصة باستثناء تكاملات الأدوات الخارجية، وشمل عملي مشغّل وكيل Claude وذاكرة المحادثات الطويلة ولوحة التحكم الإدارية والفوترة بخطط الرصيد عبر Stripe."
+        },
+        "problem": {
+            "en": "Offer AI agents as a product: users chat with Claude, usage is metered, and admins manage users, plans and payments.",
+            "ar": "تقديم وكلاء الذكاء الاصطناعي كمنتج: يحادث المستخدمون Claude، ويُقاس الاستهلاك، ويدير المسؤولون المستخدمين والخطط والمدفوعات."
+        },
+        "features": {
+            "en": [
+                "Claude agent runtime with a step-limited tool-calling loop and streamed responses",
+                "Context management that trims tool results and summarizes long conversations, with semantic memory stored in pgvector",
+                "Usage metering that weighs cached and uncached tokens differently",
+                "Admin dashboard for users, usage, payments, plans and Stripe settings",
+                "Credit plans bought through Stripe Checkout, with signature-verified webhooks, a payment log and duplicate-safe credit grants",
+                "Role-protected server procedures built with tRPC and Zod validation"
+            ],
+            "ar": [
+                "مشغّل وكيل Claude بحلقة استدعاء أدوات محدودة الخطوات وبث للردود",
+                "إدارة السياق عبر تقليم نتائج الأدوات وتلخيص المحادثات الطويلة، مع ذاكرة دلالية مخزنة في pgvector",
+                "قياس الاستهلاك مع وزن مختلف للرموز المخزنة مؤقتاً وغير المخزنة",
+                "لوحة تحكم إدارية للمستخدمين والاستهلاك والمدفوعات والخطط وإعدادات Stripe",
+                "خطط رصيد تُشترى عبر Stripe Checkout مع Webhooks موثقة بالتوقيع وسجل مدفوعات ومنح أرصدة لا تتكرر",
+                "إجراءات خادم محمية بالأدوار باستخدام tRPC والتحقق عبر Zod"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Keeping long conversations inside the model's context window without losing important memories",
+                "Charging fairly for usage when cached and uncached tokens cost differently",
+                "Processing Stripe webhooks so a repeated event never grants credits twice"
+            ],
+            "ar": [
+                "إبقاء المحادثات الطويلة ضمن نافذة سياق النموذج دون فقدان الذكريات المهمة",
+                "احتساب الاستهلاك بعدالة عندما تختلف تكلفة الرموز المخزنة مؤقتاً وغير المخزنة",
+                "معالجة Webhooks الخاصة بـStripe بحيث لا يمنح الحدث المكرر الرصيد مرتين"
+            ]
+        },
+        "technologies": [
+            "Next.js",
+            "TypeScript",
+            "Claude (AI SDK)",
+            "tRPC",
+            "Prisma",
+            "PostgreSQL",
+            "pgvector",
+            "Stripe",
+            "Better Auth"
+        ],
+        "links": {
+            "github": "",
+            "live": ""
+        },
+        "images": [
+            "/images/agentoos/1.png"
+        ]
+    },
+    {
+        "id": "business-cms",
+        "title": {
+            "en": "Business CMS: Headless Website Platform",
+            "ar": "Business CMS: منصة إدارة محتوى لموقع شركة"
+        },
+        "description": {
+            "en": "A headless CMS for a corporate consulting website, built as three applications: a NestJS API, a Next.js admin dashboard with a nested JSON content editor, and a public Next.js site that renders its pages from the API.",
+            "ar": "نظام إدارة محتوى منفصل (Headless CMS) لموقع شركة استشارية، مبني من ثلاثة تطبيقات: واجهة NestJS API، ولوحة تحكم Next.js مع محرر محتوى JSON متداخل، وموقع عام بـNext.js يعرض صفحاته من الـAPI."
+        },
+        "problem": {
+            "en": "Let non-developers edit a company website's pages and read incoming contact requests, without changing code or database columns for each new section.",
+            "ar": "تمكين غير المطورين من تعديل صفحات موقع الشركة وقراءة رسائل التواصل الواردة، دون تعديل الكود أو أعمدة قاعدة البيانات عند إضافة كل قسم جديد."
+        },
+        "features": {
+            "en": [
+                "Pages and content stored as JSON documents addressed by slug and served through public read endpoints",
+                "Dashboard with a recursive property editor and Cloudinary image upload",
+                "JWT authentication with refresh-token rotation, roles and permission guards",
+                "Contact inbox with filtering, search, pagination and status tracking",
+                "Public site with animated sections, API-driven content and a contact form that sends email",
+                "Validation, rate limiting, Helmet and Swagger on the API"
+            ],
+            "ar": [
+                "تخزين الصفحات والمحتوى كمستندات JSON معرّفة بالـslug وتقديمها عبر نقاط قراءة عامة",
+                "لوحة تحكم بمحرر خصائص متداخل ورفع صور عبر Cloudinary",
+                "مصادقة JWT مع تدوير رموز التحديث والأدوار وحراس الصلاحيات",
+                "صندوق رسائل تواصل مع تصفية وبحث وترقيم صفحات وتتبع للحالة",
+                "موقع عام بأقسام متحركة ومحتوى مصدره الـAPI ونموذج تواصل يرسل بريداً إلكترونياً",
+                "التحقق من المدخلات وتحديد معدل الطلبات وHelmet وSwagger في الـAPI"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Designing flexible JSON content that the editor can change without database migrations",
+                "Building a recursive editor that can edit any nested structure",
+                "Keeping three applications consistent around the same page, content and contact models"
+            ],
+            "ar": [
+                "تصميم محتوى JSON مرن يستطيع المحرر تغييره دون ترحيلات في قاعدة البيانات",
+                "بناء محرر متداخل قادر على تعديل أي بنية متداخلة",
+                "الحفاظ على اتساق ثلاثة تطبيقات حول نماذج الصفحات والمحتوى والتواصل نفسها"
+            ]
+        },
+        "technologies": [
+            "NestJS",
+            "Next.js",
+            "React",
+            "TypeScript",
+            "PostgreSQL",
+            "Prisma",
+            "TanStack Query",
+            "React Hook Form",
+            "Cloudinary"
+        ],
+        "links": {
+            "github": "",
+            "live": ""
+        },
+        "images": [
+            "/images/business-cms/1.png"
+        ]
+    },
+    {
+        "id": "marketplace",
+        "title": {
+            "en": "Marketplace: Listings & Stores Platform",
+            "ar": "Marketplace: منصة الإعلانات والمتاجر"
+        },
+        "description": {
+            "en": "A marketplace backend and admin dashboard where users publish listings and apply to open stores, and admins moderate everything. An Express and Prisma API with 144 routes and 23 models, plus a React dashboard.",
+            "ar": "واجهة خلفية ولوحة تحكم إدارية لسوق إلكتروني ينشر فيه المستخدمون الإعلانات ويتقدمون بطلبات لفتح متاجر، ويشرف المسؤولون على كل شيء. واجهة Express وPrisma تضم 144 مساراً و23 نموذجاً، مع لوحة تحكم React."
+        },
+        "problem": {
+            "en": "Build a marketplace where anyone can post listings, sellers can run reviewed stores, and admins keep control of categories, users and content.",
+            "ar": "بناء سوق إلكتروني يستطيع فيه أي شخص نشر إعلان، ويدير البائعون متاجر خاضعة للمراجعة، ويحتفظ المسؤولون بالتحكم في التصنيفات والمستخدمين والمحتوى."
+        },
+        "features": {
+            "en": [
+                "Store applications reviewed by admins through draft, pending, needs-changes, approved and rejected states",
+                "Hierarchical categories with dynamic attributes and options that shape each listing form",
+                "Listings with images and dynamic attribute values, searchable by category, location, price and status",
+                "User, admin and super-admin roles, with super admins creating admin accounts",
+                "Follows, notifications, listing views and search logs",
+                "Admin dashboard with analytics charts, user management and moderation screens, using Cloudinary signed uploads"
+            ],
+            "ar": [
+                "طلبات المتاجر التي يراجعها المسؤولون عبر حالات المسودة والانتظار والحاجة لتعديل والقبول والرفض",
+                "تصنيفات هرمية بخصائص وخيارات ديناميكية تحدد شكل نموذج كل إعلان",
+                "إعلانات بصور وقيم خصائص ديناميكية، قابلة للبحث حسب التصنيف والموقع والسعر والحالة",
+                "أدوار المستخدم والمسؤول والمدير العام، حيث ينشئ المدير العام حسابات المسؤولين",
+                "المتابعات والإشعارات ومشاهدات الإعلانات وسجلات البحث",
+                "لوحة تحكم بمخططات تحليلية وإدارة للمستخدمين وشاشات إشراف، مع رفع موقّع للصور عبر Cloudinary"
+            ]
+        },
+        "challenges": {
+            "en": [
+                "Modelling categories with dynamic attributes so each category has its own listing form",
+                "Designing a store-application workflow with clear states and admin review",
+                "Keeping a large API organized with routes, controllers, services and repositories across 28 route files"
+            ],
+            "ar": [
+                "نمذجة التصنيفات بخصائص ديناميكية بحيث يكون لكل تصنيف نموذج إعلان خاص به",
+                "تصميم مسار طلبات المتاجر بحالات واضحة ومراجعة من المسؤول",
+                "تنظيم API كبيرة عبر المسارات والمتحكمات والخدمات والمستودعات في 28 ملف مسارات"
+            ]
+        },
+        "technologies": [
+            "Node.js",
+            "Express",
+            "TypeScript",
+            "PostgreSQL",
+            "Prisma",
+            "React",
+            "Vite",
+            "TanStack Query",
+            "Zod",
+            "Cloudinary",
+            "Recharts"
+        ],
+        "links": {
+            "github": "",
+            "live": ""
+        },
+        "images": [
+            "/images/marketplace/1.png"
+        ]
+    },
+    {
         "id": "real-estate-platform",
         "title": {
             "en": "Real Estate Platform",
@@ -98,12 +663,12 @@
             "ar": "تطبيق إدارة مطعم"
         },
         "description": {
-            "en": "A responsive restaurant ordering interface that allows users to browse categories and products, manage a dynamic shopping cart with instant UI updates, and complete orders smoothly. Includes an admin dashboard for adding, updating, and managing products with clean component architecture and intuitive management views.",
-            "ar": "واجهة تطبيق طلبات مطعم متجاوبة تتيح للمستخدمين تصفح التصنيفات والمنتجات، وإدارة سلة شراء ديناميكية بتحديث فوري للواجهة، وإتمام الطلبات بسلاسة. كما تتضمن لوحة تحكم لإضافة وتعديل وإدارة المنتجات مع تنظيم بنية المكونات وواجهات إدارة واضحة وسهلة الاستخدام."
+            "en": "A responsive restaurant ordering interface for browsing categories and products, managing a dynamic shopping cart with instant UI updates, and completing orders. It also includes dashboard screens for managing menu items, products and users, built as a frontend with a clean component architecture.",
+            "ar": "واجهة طلبات مطعم متجاوبة لتصفح التصنيفات والمنتجات، وإدارة سلة شراء ديناميكية بتحديث فوري للواجهة، وإتمام الطلبات. وتتضمن أيضاً شاشات لوحة تحكم لإدارة عناصر القائمة والمنتجات والمستخدمين، مبنية كواجهة أمامية بتنظيم مكونات واضح."
         },
         "problem": {
-            "en": "The goal of this project was to create a simple and efficient digital ordering system for restaurants that allows customers to easily place orders while giving staff a dashboard to manage products, categories, and incoming orders.",
-            "ar": "الهدف من هذا المشروع هو إنشاء نظام طلبات رقمي بسيط وفعال للمطاعم يتيح للعملاء تقديم الطلبات بسهولة مع توفير لوحة تحكم لإدارة المنتجات والتصنيفات والطلبات."
+            "en": "The goal of this project was to build a simple and efficient ordering interface for restaurants that lets customers place orders easily, with dashboard screens for managing products, categories and users.",
+            "ar": "الهدف من هذا المشروع هو بناء واجهة طلبات بسيطة وفعالة للمطاعم تتيح للعملاء تقديم الطلبات بسهولة، مع شاشات لوحة تحكم لإدارة المنتجات والتصنيفات والمستخدمين."
         },
         "features": {
             "en": [
@@ -111,16 +676,16 @@
                 "Cart system with item counter in the navigation bar",
                 "Add products to the cart and manage quantities",
                 "Send takeaway orders directly to WhatsApp",
-                "Send in-restaurant orders to the backend dashboard",
-                "Admin dashboard for managing products, categories, and staff users"
+                "Separate flow for in-restaurant orders",
+                "Dashboard screens for managing menu categories, products and users (frontend only, using local data)"
             ],
             "ar": [
                 "تصفح المنتجات حسب التصنيفات بواجهة نظيفة ومتجاوبة",
                 "نظام سلة مشتريات مع عداد للعناصر في شريط التنقل",
                 "إضافة المنتجات إلى السلة وإدارة الكميات",
                 "إرسال الطلبات الخارجية مباشرة عبر واتساب",
-                "إرسال الطلبات الداخلية إلى لوحة التحكم",
-                "لوحة تحكم للإدارة لإدارة المنتجات والتصنيفات والمستخدمين"
+                "مسار مستقل لطلبات الطعام داخل المطعم",
+                "شاشات لوحة تحكم لإدارة تصنيفات القائمة والمنتجات والمستخدمين (واجهة أمامية فقط باستخدام بيانات محلية)"
             ]
         },
         "challenges": {
@@ -141,8 +706,9 @@
             "React",
             "React Router",
             "Context API",
-            "Custom Hooks",
-            "TailwindCSS"
+            "useReducer",
+            "CSS Modules",
+            "Vite"
         ],
         "links": {
             "github": "",
@@ -151,66 +717,5 @@
         "images": [
             "/images/restaurant/1.png"
         ]
-    },
-    {
-        "id": "syrian-platform",
-        "title": {
-            "en": "Syrian Educational Platform",
-            "ar": "المنصة التعليمية السورية"
-        },
-        "description": {
-            "en": "An educational and community platform interface enabling students, trainers, and volunteers to manage courses, lessons, and activities through role-based dashboards. Features include progress tracking, certificate issuance, event scheduling, dynamic forms, and multi-channel notifications, all delivered with a clear and intuitive UI.",
-            "ar": "واجهة منصة تعليمية وتطوعية تتيح للطلاب والمدربين والمتطوعين إدارة الدورات والدروس والأنشطة عبر لوحات تحكم مخصصة لكل دور. تشمل المنصة متابعة التقدم، إصدار الشهادات، جدولة الفعاليات، إنشاء نماذج ديناميكية، وإرسال إشعارات متعددة القنوات، مع تقديم تجربة استخدام واضحة وسهلة التفاعل."
-        },
-        "features": {
-            "en": [
-                "Course browsing and filtering",
-                "Course details with learning paths",
-                "Lesson viewing system",
-                "Interactive course tests",
-                "Test result evaluation",
-                "Course completion tracking",
-                "Course certificates",
-                "Course rating for trainers",
-                "Add new course functionality",
-                "Volunteer projects section",
-                "Community forum system",
-                "User dashboard with profile management",
-                "Student course progress tracking",
-                "Authentication system (login / register / password reset)"
-            ],
-            "ar": [
-                "تصفح الدورات مع إمكانية البحث والتصفية",
-                "عرض تفاصيل الدورة مع مسار التعلم",
-                "نظام عرض الدروس",
-                "اختبارات تفاعلية للدورات",
-                "عرض نتائج الاختبارات",
-                "تتبع تقدم الطالب في الدورة",
-                "إصدار شهادات إتمام الدورات",
-                "تقييم الدورة والمدرب",
-                "إضافة دورة جديدة",
-                "قسم المشاريع التطوعية",
-                "نظام المنتدى المجتمعي",
-                "لوحة تحكم للمستخدم مع إدارة الملف الشخصي",
-                "متابعة تقدم الطالب في الدورات",
-                "نظام تسجيل الدخول وإنشاء الحساب واستعادة كلمة المرور"
-            ]
-        },
-        "technologies": [
-            "React",
-            "React Router",
-            "Context API",
-            "Component-based architecture",
-            "Responsive Design",
-            "Modern UI/UX patterns",
-            "Form handling",
-            "State management",
-            "Reusable components"
-        ],
-        "images": [
-            "/images/syrianplatform/1.png"
-        ],
-        "github": "https://github.com/yourusername/syrian-platform",
-        "live": "https://your-live-demo.com"
     }
 ]

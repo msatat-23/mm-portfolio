@@ -22,7 +22,7 @@ const ProjectOverview = ({ problem, text }) => {
 
                 <div className={classes.overviewCard}>
                     <h3>{text.role}</h3>
-                    <p>{text.frontendDeveloper}</p>
+                    <p>{text.fullstackEngineer}</p>
                 </div>
 
             </div>
