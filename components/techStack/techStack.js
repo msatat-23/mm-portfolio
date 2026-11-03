@@ -2,35 +2,44 @@
 
 import classes from "./techStack.module.css";
 import {
+    // Core Languages
+    TypeScriptIcon,
+    JavaScriptIcon,
     HtmlIcon,
     CssIcon,
-    JavaScriptIcon,
+    // Frontend Frameworks & Libraries
     ReactIcon,
     NextJSIcon,
-    NodeJSIcon,
-    TypeScriptIcon,
     TailWindIcon,
-    GitHubIcon,
-    GitIcon,
-    VscodeIcon,
-    PostmanIcon,
-    RestAPIIcon,
-    PostgreSQLIcon,
+    // Backend Frameworks
+    NodeJSIcon,
     NestJSIcon,
+    ExpressIcon,
+    // Databases & ORMs
+    PostgreSQLIcon,
     PrismaIcon,
     RedisIcon,
-    ExpressIcon,
+    // APIs & Real-time
+    RestAPIIcon,
+    SocketIOIcon,
+    SwaggerIcon,
+    JWTIcon,
+    // Payment & Cloud Services
     StripeIcon,
     PayPalIcon,
-    SocketIOIcon,
     FirebaseIcon,
     CloudinaryIcon,
-    JWTIcon,
-    SwaggerIcon,
-    JestIcon,
-    VitestIcon,
+    // State Management & Data Fetching
     ReduxIcon,
     ReactQueryIcon,
+    // Testing
+    JestIcon,
+    VitestIcon,
+    // DevOps & Tools
+    GitIcon,
+    GitHubIcon,
+    VscodeIcon,
+    PostmanIcon,
 } from "../../icons/techStack";
 import { useTranslation } from "react-i18next";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
@@ -77,35 +86,52 @@ const TechStack = () => {
             </div>
 
             <div className={classes.techStackGrid}>
+                {/* Core Languages */}
+                <TypeScriptIcon />
+                <JavaScriptIcon />
                 <HtmlIcon />
                 <CssIcon />
-                <JavaScriptIcon />
+
+                {/* Frontend Frameworks & Libraries */}
                 <ReactIcon />
                 <NextJSIcon />
-                <NodeJSIcon />
-                <TypeScriptIcon />
                 <TailWindIcon />
-                <GitHubIcon />
-                <GitIcon />
-                <VscodeIcon />
-                <PostmanIcon />
-                <RestAPIIcon />
-                <PostgreSQLIcon />
+
+                {/* Backend Frameworks */}
+                <NodeJSIcon />
                 <NestJSIcon />
+                <ExpressIcon />
+
+                {/* Databases & ORMs */}
+                <PostgreSQLIcon />
                 <PrismaIcon />
                 <RedisIcon />
-                <ExpressIcon />
+
+                {/* APIs & Real-time */}
+                <RestAPIIcon />
+                <SocketIOIcon />
+                <SwaggerIcon />
+                <JWTIcon />
+
+                {/* Payment & Cloud Services */}
                 <StripeIcon />
                 <PayPalIcon />
-                <SocketIOIcon />
                 <FirebaseIcon />
                 <CloudinaryIcon />
-                <JWTIcon />
-                <SwaggerIcon />
-                <JestIcon />
-                <VitestIcon />
+
+                {/* State Management & Data Fetching */}
                 <ReduxIcon />
                 <ReactQueryIcon />
+
+                {/* Testing */}
+                <JestIcon />
+                <VitestIcon />
+
+                {/* DevOps & Tools */}
+                <GitIcon />
+                <GitHubIcon />
+                <VscodeIcon />
+                <PostmanIcon />
             </div>
 
         </section>

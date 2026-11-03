@@ -3,6 +3,7 @@ import classes from "./page.module.css";
 import HomeHeader from "@/components/homeHeader/homeHeader";
 import Projects from "@/components/projects/projects";
 import TechStack from "@/components/techStack/techStack";
+import Experience from "@/components/experience/experience";
 import ContactSection from "@/components/contactSection/contactSection";
 
 export default function Home() {
@@ -33,6 +34,7 @@ export default function Home() {
 
       <HomeHeader />
       <TechStack />
+      <Experience />
       <Projects />
       <ContactSection />
 

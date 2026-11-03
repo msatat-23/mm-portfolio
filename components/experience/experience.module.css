@@ -1,0 +1,151 @@
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  scroll-margin-top: 100px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.title {
+  color: var(--color-htext);
+  font-size: 20px;
+  font-weight: 900;
+}
+.overview {
+  color: var(--color-ntext);
+  font-size: 16px;
+}
+.jobs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.job {
+  box-sizing: border-box;
+  width: min(100%, 800px);
+  background-color: var(--color-card-bg);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  padding: 22px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.top {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color-card);
+}
+.company {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #3795e9;
+}
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--color-card);
+}
+.period {
+  font-weight: 700;
+}
+.desc {
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-card);
+}
+.highlights {
+  width: 100%;
+  margin: 0;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-card);
+}
+.showContainerClass {
+  animation: showContainer 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 1;
+}
+@keyframes showContainer {
+  0% {
+    opacity: 0;
+    transform: translateY(140px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (min-width: 768px) {
+  .job {
+    padding: 28px 30px;
+  }
+  .top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .meta {
+    align-items: flex-end;
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    gap: 80px;
+  }
+  .header {
+    gap: 30px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .overview {
+    font-size: 18px;
+  }
+  .jobs {
+    gap: 40px;
+  }
+  .h1 {
+    font-size: 20px;
+  }
+}
+@media (min-width: 1440px) {
+  .title {
+    font-size: 26px;
+  }
+}
