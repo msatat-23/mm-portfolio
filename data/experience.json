@@ -1,0 +1,66 @@
+[
+    {
+        "id": "nmo",
+        "role": {
+            "en": "Full Stack Engineer",
+            "ar": "مهندس Full Stack"
+        },
+        "company": {
+            "en": "NMO LLC",
+            "ar": "NMO LLC"
+        },
+        "period": {
+            "en": "04/2026 – Present",
+            "ar": "04/2026 – حتى الآن"
+        },
+        "location": {
+            "en": "Aleppo, Syria",
+            "ar": "حلب، سوريا"
+        },
+        "description": {
+            "en": "A software company building web and mobile platforms for clients. I work in a team of designers and frontend, backend, full-stack and Flutter developers.",
+            "ar": "شركة برمجيات تبني منصات ويب وجوال للعملاء. أعمل ضمن فريق من المصممين ومطوري الواجهات الأمامية والخلفية وFull Stack وFlutter."
+        },
+        "highlights": {
+            "en": [
+                "Delivered four client platforms: Isra Way, Beauty Map, Youth Bank and agentoOS",
+                "Working across the stack: PostgreSQL schemas with Prisma, REST APIs, payment integrations, admin dashboards and bilingual customer sites"
+            ],
+            "ar": [
+                "سلّمت أربع منصات للعملاء: Isra Way وBeauty Map وYouth Bank وagentoOS",
+                "أعمل على كامل المكدس: مخططات PostgreSQL مع Prisma، وواجهات REST API، وتكامل المدفوعات، ولوحات التحكم، ومواقع العملاء ثنائية اللغة"
+            ]
+        }
+    },
+    {
+        "id": "teknova",
+        "role": {
+            "en": "Frontend Developer",
+            "ar": "مطور واجهات أمامية"
+        },
+        "company": {
+            "en": "Teknova Company",
+            "ar": "شركة Teknova"
+        },
+        "period": {
+            "en": "09/2025 – 01/2026",
+            "ar": "09/2025 – 01/2026"
+        },
+        "location": {
+            "en": "Aleppo, Syria",
+            "ar": "حلب، سوريا"
+        },
+        "description": {
+            "en": "",
+            "ar": ""
+        },
+        "highlights": {
+            "en": [
+                "Built responsive React and Next.js interfaces with API integration, state management (Redux Toolkit, React Query) and reusable components"
+            ],
+            "ar": [
+                "بنيت واجهات React وNext.js متجاوبة مع ربطها بواجهات API وإدارة الحالة (Redux Toolkit وReact Query) ومكونات قابلة لإعادة الاستخدام"
+            ]
+        }
+    }
+]

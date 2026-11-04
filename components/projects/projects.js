@@ -15,20 +15,19 @@ const Projects = () => {
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {
-            threshold: 0.35,
+            threshold: 0.1,
             once: true,
         });
 
     const { ref: activeRef } = useActiveSectionObserver("projects",
         {
-            threshold: 0.35,
+            threshold: 0.1,
             rootMargin: "-80px 0px -25% 0px",
         });
 
     const combinedRef = mergeRefs(revealRef, activeRef);
 
     const language = i18n.language;
-
     return (
         <section
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
@@ -49,13 +48,17 @@ const Projects = () => {
 
             <div className={classes.projects}>
                 {
-                    projectData.map((project) => (
+                    projectData.map((project, index) => (
                         <Project
                             key={project.id}
                             id={project.id}
-                            image={project.images[0]}
+                            index={index}
+                            image={project.cardImage?.src ?? project.images[0]}
+                            imageFit={project.cardImage?.fit}
+                            imagePosition={project.cardImage?.position}
                             title={project.title[language]}
                             description={project.description[language]}
+                            technologies={project.technologies}
                             liveLink={project.links?.live}
                         />))
                 }

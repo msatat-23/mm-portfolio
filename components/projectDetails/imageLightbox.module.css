@@ -1,0 +1,191 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(10, 10, 10, 0.97);
+  color: #ffffff;
+  overflow: hidden;
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.2s ease;
+}
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.caption {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+.title {
+  overflow: hidden;
+  font-weight: 700;
+  color: #d9d9d9;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.counter {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #ffd166;
+}
+.closeButton,
+.navButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(25, 25, 25, 0.65);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.closeButton {
+  flex-shrink: 0;
+}
+.closeButton:hover,
+.navButton:hover {
+  background: #3b5ca8;
+}
+.closeButton:focus-visible,
+.navButton:focus-visible,
+.thumb:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+.icon {
+  width: 22px;
+  height: 22px;
+}
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.image {
+  object-fit: contain;
+  animation: imageIn 0.25s ease;
+  user-select: none;
+}
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.navButton:active {
+  transform: translateY(-50%) scale(0.94);
+}
+.prev {
+  inset-inline-start: 12px;
+}
+.next {
+  inset-inline-end: 12px;
+}
+.thumbs {
+  display: flex;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 12px 16px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 84px;
+  height: 52px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #222222;
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+}
+.thumb:hover {
+  opacity: 0.9;
+}
+.thumb[aria-current="true"] {
+  border-color: #ffd166;
+  opacity: 1;
+}
+.thumbImage {
+  object-fit: cover;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes imageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (min-width: 768px) {
+  .header {
+    padding: 16px 28px;
+  }
+  .caption {
+    font-size: 1.05rem;
+  }
+  .stage {
+    margin-inline: 80px;
+  }
+  .prev {
+    inset-inline-start: -68px;
+  }
+  .next {
+    inset-inline-end: -68px;
+  }
+  .thumb {
+    width: 96px;
+    height: 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .image {
+    animation: none;
+  }
+  .closeButton,
+  .navButton,
+  .thumb {
+    transition: none;
+  }
+}

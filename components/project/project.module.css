@@ -1,115 +1,388 @@
+/* ---------- Card ---------- */
 .project {
-  width: min(100%, 373px);
-  min-height: 500px;
-  background-color: var(--color-card-bg);
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
-  border-radius: 20px;
+  --accent: #3b5ca8;
+  --accent-bright: #3795e9;
+  --card-border: color-mix(in srgb, var(--color-card) 16%, transparent);
+
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --delay: 0ms;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
   display: flex;
   flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.18),
+    0 10px 30px -12px rgba(0, 0, 0, 0.35);
   overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background var(--transition-theme);
+}
+
+.project:hover,
+.project:focus-within {
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry))
+    translateY(-6px);
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background var(--transition-theme);
+  border-color: color-mix(in srgb, var(--accent-bright) 55%, transparent);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 22px 44px -16px rgba(55, 149, 233, 0.35);
+}
+
+/* ---------- Scroll reveal ---------- */
+.pending {
+  opacity: 0;
+}
+
+.revealed {
+  animation: cardReveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay)
+    backwards;
+}
+
+/* image "unveils" like a curtain lifting, then settles */
+.revealed .frame {
+  animation: frameUnveil 1.1s cubic-bezier(0.65, 0, 0.2, 1)
+    calc(var(--delay) + 150ms) backwards;
+}
+
+.revealed .image {
+  animation: imageSettle 1.4s cubic-bezier(0.2, 0.8, 0.2, 1)
+    calc(var(--delay) + 150ms) backwards;
+}
+
+.revealed .index {
+  animation: badgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)
+    calc(var(--delay) + 700ms) backwards;
+}
+
+/* stagger by column so a row cascades left-to-right */
+@media (min-width: 768px) {
+  .project {
+    --delay: calc(mod(var(--i), 2) * 110ms);
+  }
+}
+
+@media (min-width: 1280px) {
+  .project {
+    --delay: calc(mod(var(--i), 3) * 110ms);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes frameUnveil {
+  from {
+    clip-path: inset(0 0 100% 0 round 14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 14px);
+  }
+}
+
+@keyframes imageSettle {
+  from {
+    transform: scale(1.25);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* mouse-follow spotlight */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(55, 149, 233, 0.16),
+    transparent 60%
+  );
+}
+
+.project:hover .spotlight {
+  opacity: 1;
+}
+
+/* ---------- Image ---------- */
+.media {
+  position: relative;
+  padding: 10px 10px 0;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #334155 0%, #3b5ca8 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  isolation: isolate;
 }
 
 .image {
   display: block;
   width: 100%;
-  height: 230px;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease-out;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .project:hover .image {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
+/* soft bottom fade + faint top highlight so any screenshot feels consistent */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(10, 14, 25, 0.35) 0%, rgba(10, 14, 25, 0) 35%),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0) 25%
+    );
+}
+
+.index {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline-start: 22px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: rgba(15, 20, 35, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Content ---------- */
 .cardContent {
-  box-sizing: border-box;
-  width: 100%;
   flex: 1;
-  padding: 22px 15px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  gap: 18px;
+  padding: 20px 18px 18px;
 }
 
 .projectInfo {
-  width: 100%;
-  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 10px;
 }
 
 .h1 {
-  width: 100%;
   margin: 0;
   font-size: 18px;
-  font-weight: 900;
-  color: var(--color-card);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-htext);
 }
 
 .desc {
-  width: 100%;
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.65;
   color: var(--color-card);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.links {
-  width: 100%;
+/* ---------- Tech chips ---------- */
+.tech {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: auto;
+}
+
+.chip {
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-card);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px;
+}
+
+.chipMore {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* ---------- Actions ---------- */
+.links {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--card-border);
 }
 
-.linkContainer {
+.btn {
+  flex: 1;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #fcfcfc;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
   font-size: 14px;
-  text-decoration: underline;
-  transition: 0.3s ease;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 12px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
-.linkContainer:hover {
-  color: #ffd166;
-  transform: translateX(-4px);
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-.p {
-  margin: 0;
-  font-size: 10px;
+.btnPrimary {
+  color: #fff;
+  background: var(--color-linear);
+  box-shadow: 0 6px 16px -6px rgba(59, 92, 168, 0.7);
+}
+
+.btnPrimary:hover {
+  box-shadow: 0 10px 22px -6px rgba(59, 92, 168, 0.9);
+}
+
+.btnGhost {
+  color: var(--color-htext);
+  border: 1px solid var(--card-border);
+  background: transparent;
+}
+
+.btnGhost:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-bright);
+  background: color-mix(in srgb, var(--accent-bright) 10%, transparent);
+}
+
+.unavailable {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-ntext);
+  opacity: 0.8;
 }
 
 @media (min-width: 768px) {
-  .project {
-    min-height: 560px;
-  }
-
-  .image {
-    height: 260px;
-  }
-
   .cardContent {
-    padding: 24px 20px;
-    gap: 30px;
-  }
-
-  .projectInfo {
-    gap: 12px;
+    padding: 22px 20px 20px;
   }
 
   .h1 {
-    font-size: 20px;
+    font-size: 19px;
   }
 
-  .desc,
-  .linkContainer,
-  .p {
-    font-size: 16px;
+  .desc {
+    font-size: 15px;
+  }
+}
+
+/* touch devices: no tilt / spotlight */
+@media (hover: none) {
+  .spotlight {
+    display: none;
+  }
+
+  .project:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pending {
+    opacity: 1;
+  }
+
+  .revealed,
+  .revealed .frame,
+  .revealed .image,
+  .revealed .index {
+    animation: none;
+  }
+
+  .spotlight {
+    display: none;
+  }
+
+  .project,
+  .image,
+  .btn {
+    transition: none;
+  }
+
+  .project:hover,
+  .project:focus-within,
+  .btn:hover {
+    transform: none;
+  }
+
+  .project:hover .image {
+    transform: none;
   }
 }

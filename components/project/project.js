@@ -1,33 +1,92 @@
 "use client";
 
 import Image from "next/image";
-import classes from "./project.module.css";
 import Link from "next/link";
+import classes from "./project.module.css";
 import { useTranslation } from "react-i18next";
 import { LivePreviewIcon } from "@/icons/livePreview";
 import { ViewDetailsIcon } from "@/icons/viewDetails";
+import useRevealOnScroll from "@/hooks/useRevealOnScroll";
+
+const MAX_VISIBLE_TECH = 3;
 
 const Project = (
     {
         id,
+        index = 0,
         image,
         title,
         description,
-        liveLink
+        technologies = [],
+        liveLink,
+        // Optional per-project image tuning (can be set later from projects.json):
+        // imageFit: "cover" | "contain"
+        // imagePosition: any CSS object-position, e.g. "top", "center", "50% 20%"
+        imageFit = "cover",
+        imagePosition = "top center",
     }) => {
 
     const { t } = useTranslation();
 
+    // each card reveals itself when IT scrolls into view
+    const { ref: revealRef, hasEntered } = useRevealOnScroll({
+        threshold: 0.15,
+        rootMargin: "0px 0px -6% 0px",
+        once: true,
+    });
+
+    // mouse-follow spotlight + subtle 3D tilt (desktop mouse only, via CSS vars)
+    const handlePointerMove = (e) => {
+        if (e.pointerType !== "mouse") return;
+        const el = e.currentTarget;
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+        el.style.setProperty("--rx", `${((0.5 - y) * 7).toFixed(2)}deg`);
+        el.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
+    };
+
+    const handlePointerLeave = (e) => {
+        const el = e.currentTarget;
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+    };
+
+    const visibleTech = technologies.slice(0, MAX_VISIBLE_TECH);
+    const hiddenTechCount = technologies.length - visibleTech.length;
 
     return (
-        <article className={`card ${classes.project}`}>
+        <article
+            ref={revealRef}
+            className={`card ${classes.project} ${hasEntered ? classes.revealed : classes.pending}`}
+            style={{ "--i": index }}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}>
 
-            <Image
-                src={image}
-                className={classes.image}
-                alt={`${title} project preview`}
-                width={500}
-                height={300} />
+            <span className={classes.spotlight} aria-hidden="true" />
+
+            <div className={classes.media}>
+
+                <div className={classes.frame}>
+                    <Image
+                        src={image}
+                        className={classes.image}
+                        style={{ objectFit: imageFit, objectPosition: imagePosition }}
+                        alt={`${title} project preview`}
+                        width={800}
+                        height={500}
+                        quality={90}
+                        sizes="(min-width: 1440px) 380px, (min-width: 768px) 45vw, 100vw" />
+                    <span className={classes.shade} aria-hidden="true" />
+                </div>
+
+                <span className={classes.index} aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                </span>
+
+            </div>
 
             <div className={classes.cardContent}>
 
@@ -36,11 +95,31 @@ const Project = (
                     <p className={classes.desc}>{description}</p>
                 </div>
 
+                {
+                    visibleTech.length > 0 &&
+                    <ul className={classes.tech} aria-label="Technologies">
+                        {visibleTech.map((tech) => (
+                            <li key={tech} className={classes.chip}>{tech}</li>))}
+                        {hiddenTechCount > 0 &&
+                            <li className={`${classes.chip} ${classes.chipMore}`}>
+                                +{hiddenTechCount}
+                            </li>}
+                    </ul>
+                }
+
                 <div className={classes.links}>
+
+                    <Link
+                        className={`${classes.btn} ${classes.btnPrimary}`}
+                        href={`/project-details/${id}`}>
+                        <ViewDetailsIcon />
+                        {t("viewDetails")}
+                    </Link>
+
                     {
                         liveLink
                             ? <Link
-                                className={classes.linkContainer}
+                                className={`${classes.btn} ${classes.btnGhost}`}
                                 href={liveLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -48,16 +127,11 @@ const Project = (
                                 <LivePreviewIcon />
                                 {t("livePreview")}
                             </Link>
-                            : <p className={classes.p}>{t("livePreviewNotAvailable")}</p>
+                            : <span className={classes.unavailable}>
+                                {t("livePreviewNotAvailable")}
+                            </span>
                     }
-                    {
-                        <Link
-                            className={classes.linkContainer}
-                            href={`/project-details/${id}`}>
-                            <ViewDetailsIcon />
-                            {t("viewDetails")}
-                        </Link>
-                    }
+
                 </div>
 
             </div>

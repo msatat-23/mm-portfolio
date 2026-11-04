@@ -36,6 +36,7 @@ const Navbar = () => {
     const navClasses = [
         `${classes.link} ${active === "home" ? classes.active : ""}`,
         `${classes.link} ${active === "techstack" ? classes.active : ""}`,
+        `${classes.link} ${active === "experience" ? classes.active : ""}`,
         `${classes.link} ${active === "projects" ? classes.active : ""}`,
         `${classes.link} ${active === "contact" ? classes.active : ""}`,
         `${classes.link} ${active === "about" ? classes.active : ""}`,
@@ -72,15 +73,19 @@ const Navbar = () => {
                             {t("techstack")}
                         </Link>
 
-                        <Link href="/#projects" className={navClasses[2]} onClick={closeMobileMenu}>
+                        <Link href="/#experience" className={navClasses[2]} onClick={closeMobileMenu}>
+                            {t("experience")}
+                        </Link>
+
+                        <Link href="/#projects" className={navClasses[3]} onClick={closeMobileMenu}>
                             {t("projects")}
                         </Link>
 
-                        <Link href="/#contact" className={navClasses[3]} onClick={closeMobileMenu}>
+                        <Link href="/#contact" className={navClasses[4]} onClick={closeMobileMenu}>
                             {t("contact")}
                         </Link>
 
-                        <Link href="/about" className={navClasses[4]} onClick={closeMobileMenu}>
+                        <Link href="/about" className={navClasses[5]} onClick={closeMobileMenu}>
                             {t("about")}
                         </Link>
 

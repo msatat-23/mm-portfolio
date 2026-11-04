@@ -2,33 +2,17 @@
 
 import classes from "./homeHeader.module.css";
 import Image from "next/image";
+import Link from "next/link";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import ThreeDBackground from "../3DBackground/3DBackground";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
-const nameColors = [
-    "#334155",
-    "#334258",
-    "#33445d",
-    "#334763",
-    "#344969",
-    "#344c70",
-    "#354f77",
-    "#35527e",
-    "#365586",
-    "#36588e",
-    "#375b96",
-    "#375e9e",
-    "#3861a5",
-    "#3963ab",
-    "#3b5ca8",
-];
+const floatingTech = ["Next.js", "NestJS", "PostgreSQL"];
 
 const HomeHeader = () => {
-
 
     const [mounted, setMounted] = useState(false);
 
@@ -54,7 +38,8 @@ const HomeHeader = () => {
 
     const name = t("heroName");
     const words = name.split(" ");
-
+    const letters = [...name];
+    const isEnglish = i18n.language === "en";
 
     return (
         <section
@@ -65,43 +50,128 @@ const HomeHeader = () => {
 
             <ThreeDBackground />
 
-            <div className={classes.content}>
-                <div className={classes.text}>
-                    {t("heroHi")}
-                    <div className={classes.name}>
+            <div className={classes.layout}>
+
+                <div className={classes.content}>
+
+                    <p className={`${classes.hi} ${classes.fx}`} style={{ "--d": "0ms" }}>
+                        {t("heroHi")}
+                    </p>
+
+                    <h1 className={classes.name} aria-label={name}>
+                        <span className={classes.srOnly}>{name}</span>
                         {
                             mounted &&
                             (
-                                i18n.language === "en"
-                                    ? [...name].map((char, index) =>
-                                        <span key={index} className={classes.enspan} style={{ "--i": `${index * 100}ms`, color: nameColors[index] }}>
-                                            {char === " " ? "\u00A0" : char}
+                                isEnglish
+                                    ? words.map((word, wordIndex) => {
+                                        // global letter offset so the colour gradient + delay run across the whole name
+                                        const offset = words.slice(0, wordIndex).join(" ").length + (wordIndex > 0 ? 1 : 0);
+                                        return (
+                                            <Fragment key={wordIndex}>
+                                                {wordIndex > 0 && " "}
+                                                <span className={classes.word} aria-hidden="true">
+                                                    {[...word].map((char, charIndex) => {
+                                                        const index = offset + charIndex;
+                                                        return (
+                                                            <span
+                                                                key={charIndex}
+                                                                className={classes.enspan}
+                                                                style={{
+                                                                    "--i": `${index * 70}ms`,
+                                                                    "--p": letters.length > 1 ? index / (letters.length - 1) : 0,
+                                                                }}>
+                                                                {char}
+                                                            </span>);
+                                                    })}
+                                                </span>
+                                            </Fragment>);
+                                    })
+                                    : words.map((word, index) =>
+                                        <span
+                                            key={index}
+                                            aria-hidden="true"
+                                            className={classes.arspan}
+                                            style={{
+                                                "--i": `${(index + 1) * 250}ms`,
+                                                "--p": words.length > 1 ? index / (words.length - 1) : 0,
+                                            }}>
+                                            {word}
+                                            {index !== words.length - 1 && "\u00A0"}
                                         </span>)
-                                    : <span className={classes.arabicName}>
-                                        {
-                                            words.map((word, index) =>
-                                                <span key={index} className={classes.arspan} style={{ color: "#3b5ca8", "--i": `${(index + 1) * 250}ms` }}>
-                                                    {word}
-                                                    {index !== words.length - 1 && "\u00A0"}
-                                                </span>)
-                                        }
-                                    </span>
                             )
                         }
+                    </h1>
+
+                    <p className={`${classes.role} ${classes.fx}`} style={{ "--d": "900ms" }}>
+                        {t("heroRole")}
+                    </p>
+
+                    <p className={`${classes.desc} ${classes.fx}`} style={{ "--d": "1050ms" }}>
+                        {t("heroDesc")}
+                    </p>
+
+                    <div className={`${classes.actions} ${classes.fx}`} style={{ "--d": "1200ms" }}>
+
+                        <Link href="/#projects" className={`${classes.btn} ${classes.btnPrimary}`}>
+                            {t("heroViewWork")}
+                            <svg className={classes.arrow} width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M12 5v14" />
+                                <path d="m19 12-7 7-7-7" />
+                            </svg>
+                        </Link>
+
+                        <a href="/pdf/MUHAMMAD_MSATAT_CV.pdf" download className={`${classes.btn} ${classes.btnGhost}`}>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <path d="m7 10 5 5 5-5" />
+                                <path d="M12 15V3" />
+                            </svg>
+                            {t("downloadcv")}
+                        </a>
+
+                        <Link href="/#contact" className={classes.textLink}>
+                            {t("contactMe")}
+                        </Link>
+
                     </div>
-                    <Trans
-                        i18nKey="herotext"
-                        components={{ br: <br />, div: <div className={classes.name} />, span: <span /> }} />
+
                 </div>
+
+                <div className={`${classes.visual} ${classes.fx}`} style={{ "--d": "300ms" }}>
+
+                    <div className={classes.glow} aria-hidden="true" />
+
+                    <div className={classes.avatarFloat}>
+                        <div className={classes.ring} aria-hidden="true" />
+                        <Image
+                            src="/images/avatar.webp"
+                            className={classes.image}
+                            alt="Muhammad Msatat avatar"
+                            width={300}
+                            height={300}
+                            priority />
+                    </div>
+
+                    {
+                        floatingTech.map((tech, index) => (
+                            <span
+                                key={tech}
+                                className={`${classes.chip} ${classes[`chip${index + 1}`]}`}
+                                aria-hidden="true">
+                                {tech}
+                            </span>))
+                    }
+
+                </div>
+
             </div>
 
-            <Image
-                src="/images/avatar.png"
-                className={classes.image}
-                alt="Muhammad Msatat avatar"
-                width={300}
-                height={300}
-                priority />
+            <Link href="/#techstack" className={`${classes.scrollHint} ${classes.fx}`} style={{ "--d": "1500ms" }} aria-label="Scroll down">
+                <span className={classes.scrollDot} />
+            </Link>
 
         </section>
     );

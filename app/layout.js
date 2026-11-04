@@ -30,19 +30,21 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata = {
   metadataBase: new URL("https://muhammad-msatat.netlify.app/"),
   title: {
-    default: "Muhammad Msatat | Front-End Developer",
+    default: "Muhammad Msatat | Full Stack Engineer",
     template: "%s | Muhammad Msatat",
   },
   description:
-    "Muhammad Msatat is a Front-End Developer building modern, responsive, and user-focused web applications with React, Next.js, and JavaScript.",
+    "Muhammad Msatat is a Full Stack Engineer building complete web platforms with TypeScript, React, Next.js and NestJS: APIs, admin dashboards, payments and bilingual Arabic/English sites.",
   keywords: [
     "Muhammad Msatat",
-    "Front-End Developer",
-    "React Developer",
+    "Full Stack Engineer",
+    "Full Stack Developer",
+    "NestJS Developer",
     "Next.js Developer",
-    "JavaScript Developer",
+    "React Developer",
+    "TypeScript Developer",
+    "PostgreSQL",
     "Portfolio",
-    "Web Developer",
   ],
   authors: [{ name: "Muhammad Msatat" }],
   creator: "Muhammad Msatat",
@@ -51,16 +53,16 @@ export const metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Muhammad Msatat | Front-End Developer",
+    title: "Muhammad Msatat | Full Stack Engineer",
     description:
-      "Portfolio of Muhammad Msatat, a Front-End Developer specializing in React, Next.js, and modern web interfaces.",
+      "Portfolio of Muhammad Msatat, a Full Stack Engineer building web platforms with React, Next.js, NestJS and PostgreSQL.",
     url: "https://muhammad-msatat.netlify.app/",
     siteName: "Muhammad Msatat Portfolio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/images/pic.jpg",
+        url: "/images/og.jpg",
         width: 1200,
         height: 630,
         alt: "Muhammad Msatat Portfolio",
@@ -69,10 +71,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Msatat | Front-End Developer",
+    title: "Muhammad Msatat | Full Stack Engineer",
     description:
-      "Portfolio of Muhammad Msatat, a Front-End Developer specializing in React, Next.js, and modern web interfaces.",
-    images: ["/images/pic.jpg"],
+      "Portfolio of Muhammad Msatat, a Full Stack Engineer building web platforms with React, Next.js, NestJS and PostgreSQL.",
+    images: ["/images/og.jpg"],
   },
   icons: {
     icon: "/icondark.svg",

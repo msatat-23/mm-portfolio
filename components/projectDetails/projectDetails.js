@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import Min3DBackground from "@/components/3DBackground/min3DBackground";
@@ -9,6 +10,7 @@ import ProjectFeatureList from "./projectFeatureList";
 import ProjectTechnologyList from "./projectTechnologyList";
 import ProjectChallengesList from "./projectChallengesList";
 import ProjectGallery from "./projectGallery";
+import ImageLightbox from "./imageLightbox";
 import ProjectDetailsCTA from "./projectDetailsCTA";
 import { getProjectDetailsText } from "./projectDetailsText";
 import classes from "./projectDetails.module.css";
@@ -24,6 +26,7 @@ const ProjectDetails = ({ project }) => {
 
 
     const { i18n } = useTranslation();
+    const [viewerIndex, setViewerIndex] = useState(null);
     const language = i18n.language?.startsWith("ar") ? "ar" : "en";
     const text = getProjectDetailsText(language);
     const links = {
@@ -37,6 +40,8 @@ const ProjectDetails = ({ project }) => {
     const problem = getLocalizedValue(project.problem, language);
     const features = getLocalizedValue(project.features, language);
     const challenges = getLocalizedValue(project.challenges, language);
+    const role = getLocalizedValue(project.role, language);
+    const images = Array.isArray(project.images) ? project.images : [];
 
 
     return (
@@ -57,19 +62,30 @@ const ProjectDetails = ({ project }) => {
                     image={project.images?.[0]}
                     technologies={project.technologies}
                     links={links}
-                    text={text} />
+                    text={text}
+                    imageCount={images.length}
+                    onImageClick={() => setViewerIndex(0)} />
 
                 <div className={classes.sections}>
-                    <ProjectOverview problem={problem} text={text} />
+                    <ProjectOverview problem={problem} role={role} text={text} />
                     <ProjectFeatureList features={features} text={text} />
                     <ProjectTechnologyList technologies={project.technologies} text={text} />
                     <ProjectChallengesList challenges={challenges} text={text} />
-                    <ProjectGallery images={project.images} title={title} text={text} />
+                    <ProjectGallery images={project.images} title={title} text={text} onImageClick={setViewerIndex} />
                 </div>
 
                 <ProjectDetailsCTA links={links} text={text} title={title} />
 
             </div>
+
+            <ImageLightbox
+                images={images}
+                index={viewerIndex}
+                title={title}
+                text={text}
+                isRtl={language === "ar"}
+                onChange={setViewerIndex}
+                onClose={() => setViewerIndex(null)} />
 
         </article>
     );

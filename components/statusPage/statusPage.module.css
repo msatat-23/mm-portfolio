@@ -1,0 +1,288 @@
+.container {
+  --accent-bright: #3795e9;
+  --code-from: #a5b9ff;
+  --code-to: #3795e9;
+
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(110px, 17vh, 180px) 4px 80px;
+}
+
+:global([data-theme="light"]) .container {
+  --code-from: #34407a;
+  --code-to: #2f6fe0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 620px;
+}
+
+/* ---------- Big code ---------- */
+.code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 18px);
+  margin-bottom: 8px;
+  font-size: clamp(5.5rem, 24vw, 10rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.digit {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--code-from), var(--code-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.digit:last-child {
+  animation-delay: -2.5s;
+}
+
+/* the "0" – a rotating gradient ring with an orbiting dot */
+.ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 0.78em;
+  height: 0.78em;
+  border-radius: 50%;
+  animation: floatY 5s ease-in-out infinite -1.2s;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #334155,
+    #3b5ca8,
+    #3795e9,
+    #a5b9ff,
+    #3795e9,
+    #3b5ca8,
+    #334155
+  );
+  animation: spin 7s linear infinite;
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 0.085em),
+    #000 calc(100% - 0.08em)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 0.085em),
+    #000 calc(100% - 0.08em)
+  );
+}
+
+.ring::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(55, 149, 233, 0.28),
+    transparent 70%
+  );
+  filter: blur(8px);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.dot {
+  position: absolute;
+  inset: 0;
+  animation: spin 4s linear infinite;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 0.09em;
+  height: 0.09em;
+  margin-left: -0.045em;
+  border-radius: 50%;
+  background: var(--code-from);
+  box-shadow: 0 0 0.25em var(--accent-bright);
+}
+
+.mark {
+  font-size: 0.5em;
+  background: linear-gradient(180deg, var(--code-from), var(--code-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Text ---------- */
+.title {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-htext);
+}
+
+.text {
+  margin: 0;
+  max-width: 480px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-ntext);
+}
+
+.digest {
+  margin: 6px 0 0;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--color-ntext);
+  border: 1px dashed color-mix(in srgb, var(--color-ntext) 45%, transparent);
+  border-radius: 999px;
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 14px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btnPrimary {
+  color: #fff;
+  border: 1px solid transparent;
+  background: var(--color-linear);
+  box-shadow: 0 10px 24px -8px rgba(59, 92, 168, 0.8);
+}
+
+.btnPrimary:hover {
+  box-shadow: 0 16px 30px -8px rgba(59, 92, 168, 0.95);
+}
+
+.btnGhost {
+  color: var(--color-htext);
+  border: 1px solid color-mix(in srgb, var(--color-htext) 28%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 40%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.btnGhost:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-bright);
+  background: color-mix(in srgb, var(--accent-bright) 10%, transparent);
+}
+
+/* point the "back" arrow the right way in RTL */
+:global([dir="rtl"]) .flip {
+  transform: scaleX(-1);
+}
+
+/* ---------- Motion ---------- */
+.fx {
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (min-width: 768px) {
+  .text {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx,
+  .digit,
+  .ring,
+  .ring::before,
+  .ring::after,
+  .dot {
+    animation: none;
+  }
+}
