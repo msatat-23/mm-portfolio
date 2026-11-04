@@ -53,13 +53,13 @@ const TechStack = () => {
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {
-            threshold: 0.35,
+            threshold: 0.2,
             once: true,
         });
 
     const { ref: activeRef } = useActiveSectionObserver("techstack",
         {
-            threshold: 0.35,
+            threshold: 0.2,
             rootMargin: "-80px 0px -25% 0px",
         });
 
