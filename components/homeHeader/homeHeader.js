@@ -96,7 +96,7 @@ const HomeHeader = () => {
             </div>
 
             <Image
-                src="/images/avatar.png"
+                src="/images/avatar.webp"
                 className={classes.image}
                 alt="Muhammad Msatat avatar"
                 width={300}

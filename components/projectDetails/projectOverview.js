@@ -1,6 +1,6 @@
 import classes from "./projectDetails.module.css";
 
-const ProjectOverview = ({ problem, text }) => {
+const ProjectOverview = ({ problem, role, text }) => {
 
 
     if (!problem) return null;
@@ -22,7 +22,7 @@ const ProjectOverview = ({ problem, text }) => {
 
                 <div className={classes.overviewCard}>
                     <h3>{text.role}</h3>
-                    <p>{text.fullstackEngineer}</p>
+                    <p>{role || text.fullstackEngineer}</p>
                 </div>
 
             </div>

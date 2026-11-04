@@ -1,7 +1,7 @@
 import Image from "next/image";
 import classes from "./projectDetails.module.css";
 
-const ProjectGallery = ({ images, title, text }) => {
+const ProjectGallery = ({ images, title, text, onImageClick }) => {
 
 
     if (!Array.isArray(images) || images.length === 0) return null;
@@ -27,6 +27,18 @@ const ProjectGallery = ({ images, title, text }) => {
                                 fill
                                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                             />
+                            <button
+                                type="button"
+                                className={classes.imageButton}
+                                onClick={() => onImageClick(index)}
+                                aria-haspopup="dialog"
+                                aria-label={text.openImage(index + 1, images.length)}>
+                                <span className={classes.expandIcon} aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+                                    </svg>
+                                </span>
+                            </button>
                         </figure>))
                 }
             </div>

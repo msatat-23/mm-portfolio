@@ -62,7 +62,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/images/pic.jpg",
+        url: "/images/og.jpg",
         width: 1200,
         height: 630,
         alt: "Muhammad Msatat Portfolio",
@@ -74,7 +74,7 @@ export const metadata = {
     title: "Muhammad Msatat | Full Stack Engineer",
     description:
       "Portfolio of Muhammad Msatat, a Full Stack Engineer building web platforms with React, Next.js, NestJS and PostgreSQL.",
-    images: ["/images/pic.jpg"],
+    images: ["/images/og.jpg"],
   },
   icons: {
     icon: "/icondark.svg",

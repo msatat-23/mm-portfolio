@@ -13,6 +13,10 @@
             "en": "Give a transport company one system for selling seats online and running daily operations, with payments, wallets and seat availability that stay correct when many people book at once.",
             "ar": "تمكين شركة نقل من إدارة بيع المقاعد عبر الإنترنت والعمليات اليومية في نظام واحد، مع مدفوعات ومحافظ وتوفر مقاعد يبقى دقيقاً حتى عند الحجز المتزامن من عدة أشخاص."
         },
+        "role": {
+            "en": "Full Stack Engineer: API, staff dashboard and customer website",
+            "ar": "مهندس Full Stack: واجهة API ولوحة تحكم الموظفين وموقع العملاء"
+        },
         "features": {
             "en": [
                 "Trip search, guest or registered booking, passenger details and QR tickets on a bilingual Arabic/English website with RTL support",
@@ -110,6 +114,10 @@
         "problem": {
             "en": "Connect customers with salons in one marketplace where bookings, payments, payouts and loyalty rewards stay accurate, and where customers, salons and platform admins each get the tools they need.",
             "ar": "ربط العملاء بالصالونات في سوق واحد تبقى فيه الحجوزات والمدفوعات والتحويلات ومكافآت الولاء دقيقة، ويحصل فيه العملاء والصالونات ومديرو المنصة على الأدوات التي يحتاجونها."
+        },
+        "role": {
+            "en": "Backend Engineer: API for two mobile apps and an admin dashboard",
+            "ar": "مهندس واجهة خلفية: واجهة API لتطبيقي جوال ولوحة تحكم إدارية"
         },
         "features": {
             "en": [
@@ -260,6 +268,10 @@
             "en": "Let people store documents privately and share them with exactly the access they intend, with limits that hold even when many downloads happen at the same moment.",
             "ar": "تمكين المستخدمين من حفظ مستنداتهم بخصوصية ومشاركتها بالصلاحيات التي يقصدونها فقط، مع حدود تبقى سارية حتى عند حدوث عدة تنزيلات في اللحظة نفسها."
         },
+        "role": {
+            "en": "Full Stack Engineer: API and web app",
+            "ar": "مهندس Full Stack: واجهة API وتطبيق ويب"
+        },
         "features": {
             "en": [
                 "Per-user sharing with READ or WRITE permission, expiry and per-recipient download caps",
@@ -332,6 +344,10 @@
         "problem": {
             "en": "Give an organization one place to publish events, let visitors and registered users sign up, and let admins run the whole lifecycle without overbooking seats.",
             "ar": "منح المؤسسة مكاناً واحداً لنشر الفعاليات، يتيح للزوار والمستخدمين المسجلين التسجيل فيها، ويمكّن المسؤولين من إدارة دورة حياتها كاملة دون حجز مقاعد زائدة."
+        },
+        "role": {
+            "en": "Full Stack Engineer: API and admin dashboard",
+            "ar": "مهندس Full Stack: واجهة API ولوحة تحكم إدارية"
         },
         "features": {
             "en": [
@@ -411,6 +427,10 @@
         "problem": {
             "en": "Offer AI agents as a product: users chat with Claude, usage is metered, and admins manage users, plans and payments.",
             "ar": "تقديم وكلاء الذكاء الاصطناعي كمنتج: يحادث المستخدمون Claude، ويُقاس الاستهلاك، ويدير المسؤولون المستخدمين والخطط والمدفوعات."
+        },
+        "role": {
+            "en": "Full Stack Engineer: agent runtime, admin dashboard and billing (excluding third-party tool integrations)",
+            "ar": "مهندس Full Stack: مشغّل الوكيل ولوحة التحكم والفوترة (باستثناء تكاملات الأدوات الخارجية)"
         },
         "features": {
             "en": [
@@ -499,6 +519,10 @@
             "en": "Let non-developers edit a company website's pages and read incoming contact requests, without changing code or database columns for each new section.",
             "ar": "تمكين غير المطورين من تعديل صفحات موقع الشركة وقراءة رسائل التواصل الواردة، دون تعديل الكود أو أعمدة قاعدة البيانات عند إضافة كل قسم جديد."
         },
+        "role": {
+            "en": "Full Stack Engineer: API, admin dashboard and public website",
+            "ar": "مهندس Full Stack: واجهة API ولوحة تحكم وموقع عام"
+        },
         "features": {
             "en": [
                 "Pages and content stored as JSON documents addressed by slug and served through public read endpoints",
@@ -582,6 +606,10 @@
         "problem": {
             "en": "Build a marketplace where anyone can post listings, sellers can run reviewed stores, and admins keep control of categories, users and content.",
             "ar": "بناء سوق إلكتروني يستطيع فيه أي شخص نشر إعلان، ويدير البائعون متاجر خاضعة للمراجعة، ويحتفظ المسؤولون بالتحكم في التصنيفات والمستخدمين والمحتوى."
+        },
+        "role": {
+            "en": "Full Stack Engineer: API and admin dashboard",
+            "ar": "مهندس Full Stack: واجهة API ولوحة تحكم إدارية"
         },
         "features": {
             "en": [
@@ -688,6 +716,10 @@
             "en": "Build a scalable real estate platform where users can easily publish properties while administrators manage moderation, subscriptions, and platform data.",
             "ar": "بناء منصة عقارات قابلة للتوسع تتيح للمستخدمين نشر العقارات بسهولة مع تمكين الإدارة من التحكم في الإشراف والاشتراكات وبيانات المنصة."
         },
+        "role": {
+            "en": "Full Stack Engineer: Next.js app, database and admin dashboard",
+            "ar": "مهندس Full Stack: تطبيق Next.js وقاعدة بيانات ولوحة تحكم إدارية"
+        },
         "features": {
             "en": [
                 "Secure authentication with email verification and optional 2FA",
@@ -779,6 +811,10 @@
         "problem": {
             "en": "The goal of this project was to build a simple and efficient ordering interface for restaurants that lets customers place orders easily, with dashboard screens for managing products, categories and users.",
             "ar": "الهدف من هذا المشروع هو بناء واجهة طلبات بسيطة وفعالة للمطاعم تتيح للعملاء تقديم الطلبات بسهولة، مع شاشات لوحة تحكم لإدارة المنتجات والتصنيفات والمستخدمين."
+        },
+        "role": {
+            "en": "Frontend Developer: React interface",
+            "ar": "مطور واجهات أمامية: واجهة React"
         },
         "features": {
             "en": [

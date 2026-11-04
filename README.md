@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Muhammad Msatat | Portfolio
 
-## Getting Started
+Personal portfolio of Muhammad Msatat, a Full Stack Engineer working with TypeScript, React, Next.js and NestJS.
+Live site: https://muhammad-msatat.netlify.app
 
-First, run the development server:
+The site is bilingual (English and Arabic, with RTL support), supports light and dark themes, and has a working contact form.
+
+## Tech stack
+
+- Next.js (App Router), React and the React Compiler
+- i18next / react-i18next for English and Arabic
+- Motion (Framer Motion) for animations
+- CSS Modules and Tailwind CSS
+- Nodemailer for the contact form API route
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+The contact form (`app/api/contact/route.js`) needs these in `.env.local` (never commit this file):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+GMAIL_USER=
+GMAIL_APP_PASSWORD=
+CONTACT_RECEIVER_EMAIL=
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+On Netlify, add the same variables in the site's environment settings.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+app/            Routes: home, about, project details, contact API, sitemap, robots
+components/     Page sections and UI (navbar, home header, tech stack, experience, projects, footer)
+data/           Content: projects.json and experience.json (English and Arabic)
+hooks/          Reveal-on-scroll and active-section observers
+icons/          Tech stack icon components
+utils/          i18n configuration and helpers
+public/         Images and the downloadable CV
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Updating the content
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Projects:** edit `data/projects.json`. Each project has `id`, `title`, `description`, `problem`, `features`, `challenges` (each with `en` and `ar`), plus `technologies`, `links` and `images`. Put images in `public/images/<id>/`. Empty links are hidden or shown as unavailable.
+- **Experience:** edit `data/experience.json`.
+- **Texts and labels:** edit `utils/i18n.js` (both language blocks).
+- **CV:** replace `public/pdf/Muhammad_msatat_CV.pdf`.
+- **Tech icons:** add a component in `icons/techStack.js`, then add it to `components/techStack/techStack.js`.
+
+## Deployment
+
+The site is deployed on Netlify. Pushing to the main branch triggers a new build.
