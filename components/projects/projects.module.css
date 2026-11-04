@@ -1,4 +1,5 @@
 .container {
+  position: relative;
   width: 100%;
   display: flex;
   justify-content: flex-start;
@@ -9,34 +10,61 @@
   opacity: 0;
   will-change: transform, opacity;
 }
+
+/* ---------- Header ---------- */
 .header {
   width: 100%;
   display: flex;
   justify-content: flex-start;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   gap: 15px;
 }
+
 .title {
+  position: relative;
+  padding-bottom: 14px;
   color: var(--color-htext);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 900;
 }
+
+/* small gradient underline under the title */
+.title::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-linear);
+}
+
 .overview {
+  max-width: 560px;
   color: var(--color-ntext);
   font-size: 16px;
+  line-height: 1.6;
 }
+
+/* ---------- Grid ---------- */
 .projects {
+  width: 100%;
+  max-width: 1240px;
   display: grid;
-  place-items: center;
-  grid-template-columns: 1fr;
-  row-gap: 20px;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch; /* every card in a row gets the same height */
+  gap: 24px;
 }
+
 .showContainerClass {
   animation: showContainer 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   opacity: 1;
 }
+
 @keyframes showContainer {
   0% {
     opacity: 0;
@@ -47,46 +75,61 @@
     transform: translateY(0) scale(1);
   }
 }
+
+/* ---------- Footer note ---------- */
 .h2 {
-  font-weight: 900;
-  font-size: 18px;
+  padding: 10px 20px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ntext);
+  border: 1px dashed color-mix(in srgb, var(--color-ntext) 45%, transparent);
+  border-radius: 999px;
 }
+
 @media (min-width: 768px) {
   .projects {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
+
   .h2 {
-    font-size: 20px;
+    font-size: 16px;
   }
 }
+
 @media (min-width: 1024px) {
   .container {
-    gap: 80px;
+    gap: 64px;
   }
+
   .header {
-    gap: 30px;
+    gap: 24px;
   }
-  .title {
-    font-size: 24px;
-  }
-  .overview {
-    font-size: 18px;
-  }
-  .projects {
-    gap: 40px;
-    row-gap: 40px;
-  }
-  .h2 {
-    font-size: 22px;
-  }
-}
-@media (min-width: 1440px) {
+
   .title {
     font-size: 26px;
   }
+
+  .overview {
+    font-size: 18px;
+  }
+
   .projects {
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 60px;
-    row-gap: 60px;
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .title {
+    font-size: 28px;
   }
 }

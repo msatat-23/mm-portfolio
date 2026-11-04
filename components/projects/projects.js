@@ -48,13 +48,17 @@ const Projects = () => {
 
             <div className={classes.projects}>
                 {
-                    projectData.map((project) => (
+                    projectData.map((project, index) => (
                         <Project
                             key={project.id}
                             id={project.id}
-                            image={project.images[0]}
+                            index={index}
+                            image={project.cardImage?.src ?? project.images[0]}
+                            imageFit={project.cardImage?.fit}
+                            imagePosition={project.cardImage?.position}
                             title={project.title[language]}
                             description={project.description[language]}
+                            technologies={project.technologies}
                             liveLink={project.links?.live}
                         />))
                 }

@@ -99,7 +99,10 @@
             "/images/israway/32.png",
             "/images/israway/33.png",
             "/images/israway/34.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/israway/israway.webp"
+        }
     },
     {
         "id": "beauty-map",
@@ -252,7 +255,10 @@
             "/images/beauty-map/82.png",
             "/images/beauty-map/83.png",
             "/images/beauty-map/84.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/beauty-map/beauty-map.webp"
+        }
     },
     {
         "id": "folio",
@@ -329,7 +335,10 @@
             "/images/folio/9.png",
             "/images/folio/10.png",
             "/images/folio/11.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/folio/folio.webp"
+        }
     },
     {
         "id": "youth-bank",
@@ -412,7 +421,10 @@
             "/images/youth-bank/16.png",
             "/images/youth-bank/17.png",
             "/images/youth-bank/18.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/youth-bank/youth-bank.webp"
+        }
     },
     {
         "id": "agentoos",
@@ -503,7 +515,10 @@
             "/images/agentoos/24.png",
             "/images/agentoos/25.png",
             "/images/agentoos/26.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/agentoos/agentoos.webp"
+        }
     },
     {
         "id": "business-cms",
@@ -591,7 +606,10 @@
             "/images/business-cms/21.png",
             "/images/business-cms/22.png",
             "/images/business-cms/23.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/business-cms/business-cms.webp"
+        }
     },
     {
         "id": "marketplace",
@@ -700,7 +718,10 @@
             "/images/marketplace/40.png",
             "/images/marketplace/41.png",
             "/images/marketplace/42.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/marketplace/marketplace.webp"
+        }
     },
     {
         "id": "real-estate-platform",
@@ -796,7 +817,10 @@
             "/images/realestates/27.png",
             "/images/realestates/28.png",
             "/images/realestates/29.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/realestates/real-estate-platform.webp"
+        }
     },
     {
         "id": "restaurant-management-app",
@@ -862,6 +886,9 @@
         },
         "images": [
             "/images/restaurant/1.png"
-        ]
+        ],
+        "cardImage": {
+            "src": "/images/restaurant/restaurant-management-app.webp"
+        }
     }
 ]
