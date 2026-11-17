@@ -3,17 +3,20 @@ import { useEffect, useRef } from "react";
 import classes from "./settings.module.css";
 import { motion, AnimatePresence } from "motion/react";
 import { DarkIcon, LightIcon } from "@/icons/themes";
-import { useTranslation } from "react-i18next";
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter, usePathname } from "@/i18n/navigation";
 
 
 
 const Settings = ({ open, setOpen }) => {
 
     const ref = useRef(null);
-    const { t, i18n } = useTranslation();
+    const t = useTranslations();
+    const language = useLocale();
+    const router = useRouter();
+    const pathname = usePathname();
 
-    const isRtl = i18n.language === "ar";
-    const language = i18n.language;
+    const isRtl = language === "ar";
 
     useEffect(() => {
         const handler = (e) => {
@@ -26,9 +29,9 @@ const Settings = ({ open, setOpen }) => {
     }, []);
 
 
-    const changeLanguage = async (lang) => {
-        localStorage.setItem("lang", lang);
-        await i18n.changeLanguage(lang);
+    const changeLanguage = (lang) => {
+        if (lang === language) return;
+        router.replace(pathname, { locale: lang, scroll: false });
     };
 
     return <AnimatePresence>

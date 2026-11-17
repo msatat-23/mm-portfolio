@@ -1,17 +1,16 @@
 "use client";
 
 import classes from "./projects.module.css";
-import { useTranslation } from "react-i18next";
-import projectData from "../../data/projects.json";
+import { useTranslations } from "next-intl";
 import Project from "../project/project";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
 import Min3DBackground from "../3DBackground/min3DBackground";
 
-const Projects = () => {
+const Projects = ({ projects }) => {
 
-    const { t, i18n } = useTranslation();
+    const t = useTranslations();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {
@@ -27,7 +26,6 @@ const Projects = () => {
 
     const combinedRef = mergeRefs(revealRef, activeRef);
 
-    const language = i18n.language;
     return (
         <section
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
@@ -48,18 +46,18 @@ const Projects = () => {
 
             <div className={classes.projects}>
                 {
-                    projectData.map((project, index) => (
+                    projects.map((project, index) => (
                         <Project
                             key={project.id}
                             id={project.id}
                             index={index}
-                            image={project.cardImage?.src ?? project.images[0]}
-                            imageFit={project.cardImage?.fit}
-                            imagePosition={project.cardImage?.position}
-                            title={project.title[language]}
-                            description={project.description[language]}
+                            image={project.image}
+                            imageFit={project.imageFit}
+                            imagePosition={project.imagePosition}
+                            title={project.title}
+                            description={project.description}
                             technologies={project.technologies}
-                            liveLink={project.links?.live}
+                            liveLink={project.liveLink}
                         />))
                 }
             </div>

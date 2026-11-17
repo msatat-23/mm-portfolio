@@ -2,15 +2,15 @@
 
 import { Logo } from "@/icons/logo";
 import classes from "./footer.module.css";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Socials from "../navbar/socials";
-import { useTranslation } from "react-i18next";
+import { useTranslations } from "next-intl";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import WhatsappLink from "../btns/whatsappLink";
 
 const Footer = () => {
 
-    const { t } = useTranslation();
+    const t = useTranslations();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {

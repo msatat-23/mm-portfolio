@@ -1,10 +1,17 @@
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import projectData from "@/data/projects.json";
 import ProjectDetails from "@/components/projectDetails/projectDetails";
+import { getProjectDetails } from "@/utils/localize";
 import classes from "./page.module.css";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-    return projectData.map((item) => ({ id: item.id }));
+    return routing.locales.flatMap((locale) =>
+        projectData.map((item) => ({ locale, id: item.id }))
+    );
 }
 
 export async function generateMetadata({ params }) {
@@ -44,8 +51,11 @@ export async function generateMetadata({ params }) {
     };
 }
 
+
 const ProjectDetailsPage = async ({ params }) => {
-    const { id } = await params;
+    const { locale, id } = await params;
+    setRequestLocale(locale);
+
     const project = projectData.find((item) => item.id === id);
 
     if (!project) {
@@ -54,7 +64,7 @@ const ProjectDetailsPage = async ({ params }) => {
 
     return (
         <main className={classes.page}>
-            <ProjectDetails project={project} />
+            <ProjectDetails project={getProjectDetails(project, locale)} />
         </main>
     );
 };

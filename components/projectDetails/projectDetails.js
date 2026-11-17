@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { useTranslation } from "react-i18next";
+import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Min3DBackground from "@/components/3DBackground/min3DBackground";
 import ProjectDetailsHero from "./projectDetailsHero";
 import ProjectOverview from "./projectOverview";
@@ -12,36 +12,17 @@ import ProjectChallengesList from "./projectChallengesList";
 import ProjectGallery from "./projectGallery";
 import ImageLightbox from "./imageLightbox";
 import ProjectDetailsCTA from "./projectDetailsCTA";
-import { getProjectDetailsText } from "./projectDetailsText";
+import useProjectDetailsText from "../../hooks/useProjectDetailsText";
 import classes from "./projectDetails.module.css";
 
-const getLocalizedValue = (value, language) => {
-    if (!value) return "";
-    if (typeof value === "string") return value;
-
-    return value[language] || value.en || "";
-};
 
 const ProjectDetails = ({ project }) => {
 
-
-    const { i18n } = useTranslation();
+    const locale = useLocale();
+    const text = useProjectDetailsText();
     const [viewerIndex, setViewerIndex] = useState(null);
-    const language = i18n.language?.startsWith("ar") ? "ar" : "en";
-    const text = getProjectDetailsText(language);
-    const links = {
-        github: project.links?.github || project.github || "",
-        live: project.links?.live || project.live || "",
-    };
 
-
-    const title = getLocalizedValue(project.title, language);
-    const description = getLocalizedValue(project.description, language);
-    const problem = getLocalizedValue(project.problem, language);
-    const features = getLocalizedValue(project.features, language);
-    const challenges = getLocalizedValue(project.challenges, language);
-    const role = getLocalizedValue(project.role, language);
-    const images = Array.isArray(project.images) ? project.images : [];
+    const { title, description, problem, features, challenges, role, images, links } = project;
 
 
     return (
@@ -83,7 +64,7 @@ const ProjectDetails = ({ project }) => {
                 index={viewerIndex}
                 title={title}
                 text={text}
-                isRtl={language === "ar"}
+                isRtl={locale === "ar"}
                 onChange={setViewerIndex}
                 onClose={() => setViewerIndex(null)} />
 

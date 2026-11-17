@@ -6,11 +6,10 @@ import { MenuIcon } from "@/icons/menu";
 import Socials from "./socials";
 import Settings from "./setting";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link, usePathname } from "@/i18n/navigation";
 import useIsMobile from "@/hooks/useIsMobile";
-import { useTranslation } from "react-i18next";
+import { useTranslations } from "next-intl";
 import { useActiveSection } from "@/contexts/active-context/useActiveSection";
-import "../../utils/i18n";
 
 const Navbar = () => {
 
@@ -19,7 +18,10 @@ const Navbar = () => {
     const [open, setOpen] = useState(false);
 
     const { isMobile } = useIsMobile();
-    const { t } = useTranslation();
+    const t = useTranslations();
+    const pathname = usePathname();
+    const isHome = pathname === "/";
+    const isAbout = pathname === "/about";
 
     useEffect(() => {
 
@@ -33,13 +35,16 @@ const Navbar = () => {
         setShowMenu(false);
     };
 
+    // section links only highlight on the home page; "About" highlights on its own route
+    const isActive = (id) => isHome && active === id;
+
     const navClasses = [
-        `${classes.link} ${active === "home" ? classes.active : ""}`,
-        `${classes.link} ${active === "techstack" ? classes.active : ""}`,
-        `${classes.link} ${active === "experience" ? classes.active : ""}`,
-        `${classes.link} ${active === "projects" ? classes.active : ""}`,
-        `${classes.link} ${active === "contact" ? classes.active : ""}`,
-        `${classes.link} ${active === "about" ? classes.active : ""}`,
+        `${classes.link} ${isActive("home") ? classes.active : ""}`,
+        `${classes.link} ${isActive("techstack") ? classes.active : ""}`,
+        `${classes.link} ${isActive("experience") ? classes.active : ""}`,
+        `${classes.link} ${isActive("projects") ? classes.active : ""}`,
+        `${classes.link} ${isActive("contact") ? classes.active : ""}`,
+        `${classes.link} ${isAbout ? classes.active : ""}`,
     ];
 
     return (
