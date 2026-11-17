@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+
 import classes from "./statusPage.module.css";
-import { useTranslation } from "react-i18next";
 import ThreeDBackground from "../3DBackground/3DBackground";
 
 /**
@@ -13,7 +14,7 @@ import ThreeDBackground from "../3DBackground/3DBackground";
  */
 const StatusPage = ({ variant = "notFound", onRetry, digest }) => {
 
-    const { t } = useTranslation();
+    const t = useTranslations();
 
     const isError = variant === "error";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { useActiveSection } from "@/contexts/active-context/useActiveSection";
 
 const useActiveSectionObserver = (id, options = {}) => {

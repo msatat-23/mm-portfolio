@@ -1,13 +1,13 @@
-"use client";
 
-import { useTranslation } from "react-i18next";
+
+import { useTranslations } from "next-intl";
 import AboutSectionCard from "../ui/aboutSectionCard";
 
 
 
 const WhatMakesMeDifferent = () => {
 
-    const { t } = useTranslation();
+    const t = useTranslations();
 
     return <AboutSectionCard>
         <h1>

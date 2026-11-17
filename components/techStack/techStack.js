@@ -41,7 +41,7 @@ import {
     VscodeIcon,
     PostmanIcon,
 } from "../../icons/techStack";
-import { useTranslation } from "react-i18next";
+import { useTranslations } from "next-intl";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
@@ -49,7 +49,7 @@ import ThreeDBackground from "../3DBackground/3DBackground";
 
 const TechStack = () => {
 
-    const { t } = useTranslation();
+    const t = useTranslations();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {

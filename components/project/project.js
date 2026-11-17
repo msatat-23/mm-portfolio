@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import NextLink from "next/link";
+import { Link } from "@/i18n/navigation";
 import classes from "./project.module.css";
-import { useTranslation } from "react-i18next";
+import { useTranslations } from "next-intl";
 import { LivePreviewIcon } from "@/icons/livePreview";
 import { ViewDetailsIcon } from "@/icons/viewDetails";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
@@ -26,7 +27,7 @@ const Project = (
         imagePosition = "top center",
     }) => {
 
-    const { t } = useTranslation();
+    const t = useTranslations();
 
     // each card reveals itself when IT scrolls into view
     const { ref: revealRef, hasEntered } = useRevealOnScroll({
@@ -118,7 +119,7 @@ const Project = (
 
                     {
                         liveLink
-                            ? <Link
+                            ? <NextLink
                                 className={`${classes.btn} ${classes.btnGhost}`}
                                 href={liveLink}
                                 target="_blank"
@@ -126,7 +127,7 @@ const Project = (
                                 aria-label={`Open live preview for ${title}`}>
                                 <LivePreviewIcon />
                                 {t("livePreview")}
-                            </Link>
+                            </NextLink>
                             : <span className={classes.unavailable}>
                                 {t("livePreviewNotAvailable")}
                             </span>

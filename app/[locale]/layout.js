@@ -1,12 +1,12 @@
-import "./globals.css";
+import "../globals.css";
 import ThemeContextProvider from "@/contexts/theme-context/themeContext";
 import ActiveSectionContextProvider from "@/contexts/active-context/activeContext";
 import Navbar from "@/components/navbar/navbar";
 import Footer from "@/components/footer/footer";
-import { Suspense } from "react";
-import FallBack from "@/components/fallback/fallback";
-import InitLanguage from "@/components/initLanguage/initLanguage";
-import "../utils/i18n";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
 import { Poppins, Cairo, Space_Grotesk } from "next/font/google";
 
 const poppins = Poppins({
@@ -81,24 +81,35 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({ children, params }) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
       className={`${poppins.variable} ${cairo.variable} ${spaceGrotesk.variable}`}
     >
       <body>
-        <Suspense fallback={<FallBack />}>
+        <NextIntlClientProvider>
           <ActiveSectionContextProvider>
             <ThemeContextProvider>
-              <InitLanguage />
               <Navbar />
               {children}
               <Footer />
             </ThemeContextProvider>
           </ActiveSectionContextProvider>
-        </Suspense>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,12 +1,12 @@
-"use client";
+
 import classes from "./contactCTA.module.css";
 import AboutSectionCard from "../ui/aboutSectionCard";
-import { useTranslation } from "react-i18next";
+import { useTranslations } from "next-intl";
 
 
 const ContactCTA = () => {
 
-    const { t } = useTranslation();
+    const t = useTranslations();
 
     return <AboutSectionCard>
         <h1>

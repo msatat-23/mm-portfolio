@@ -1,15 +1,15 @@
 import classes from "./aboutSectionCard.module.css";
-import { useTranslation } from "react-i18next";
+import { useLocale } from "next-intl";
 
 
 const AboutSectionCard = ({ children }) => {
 
-    const { i18n } = useTranslation();
+    const locale = useLocale();
 
-    const isRtl = i18n.language === "ar";
+    const isRtl = locale === "ar";
 
     return <div className={`${classes.card} ${isRtl ? classes.leftPad : classes.rightPad}`}>
         {children}
     </div>
 };
-export default AboutSectionCard
+export default AboutSectionCard;

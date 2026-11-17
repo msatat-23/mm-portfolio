@@ -1,16 +1,15 @@
 "use client";
 
 import classes from "./experience.module.css";
-import { useTranslation } from "react-i18next";
-import experienceData from "../../data/experience.json";
+import { useTranslations } from "next-intl";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
 import Min3DBackground from "../3DBackground/min3DBackground";
 
-const Experience = () => {
+const Experience = ({ jobs }) => {
 
-    const { t, i18n } = useTranslation();
+    const t = useTranslations();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {
@@ -26,7 +25,6 @@ const Experience = () => {
 
     const combinedRef = mergeRefs(revealRef, activeRef);
 
-    const language = i18n.language;
 
     return (
         <section
@@ -48,30 +46,30 @@ const Experience = () => {
 
             <div className={classes.jobs}>
                 {
-                    experienceData.map((job) => (
+                    jobs.map((job) => (
                         <article
                             key={job.id}
                             className={`card ${classes.job}`}>
 
                             <div className={classes.top}>
                                 <div className={classes.titles}>
-                                    <h3 className={classes.h1}>{job.role[language]}</h3>
-                                    <p className={classes.company}>{job.company[language]}</p>
+                                    <h3 className={classes.h1}>{job.role}</h3>
+                                    <p className={classes.company}>{job.company}</p>
                                 </div>
                                 <div className={classes.meta}>
-                                    <span className={classes.period}>{job.period[language]}</span>
-                                    <span className={classes.location}>{job.location[language]}</span>
+                                    <span className={classes.period}>{job.period}</span>
+                                    <span className={classes.location}>{job.location}</span>
                                 </div>
                             </div>
 
                             {
-                                job.description[language] &&
-                                <p className={classes.desc}>{job.description[language]}</p>
+                                job.description &&
+                                <p className={classes.desc}>{job.description}</p>
                             }
 
                             <ul className={classes.highlights}>
                                 {
-                                    job.highlights[language].map((highlight) => (
+                                    job.highlights.map((highlight) => (
                                         <li key={highlight}>{highlight}</li>))
                                 }
                             </ul>

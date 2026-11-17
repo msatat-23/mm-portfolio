@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import classes from "./contactSection.module.css";
-import { useTranslation } from "react-i18next";
+import { useTranslations } from "next-intl";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
@@ -11,7 +11,7 @@ import Min3DBackground from "../3DBackground/min3DBackground";
 
 const ContactSection = () => {
 
-    const { t } = useTranslation();
+    const t = useTranslations();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {

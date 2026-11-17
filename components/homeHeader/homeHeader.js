@@ -2,11 +2,11 @@
 
 import classes from "./homeHeader.module.css";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
 import useActiveSectionObserver from "@/hooks/useActiveSectionObserver";
 import mergeRefs from "@/utils/mergeRefs";
-import { useTranslation } from "react-i18next";
+import { useTranslations, useLocale } from "next-intl";
 import ThreeDBackground from "../3DBackground/3DBackground";
 import { Fragment, useEffect, useState } from "react";
 
@@ -20,7 +20,8 @@ const HomeHeader = () => {
         setMounted(true);
     }, []);
 
-    const { t, i18n } = useTranslation();
+    const t = useTranslations();
+    const locale = useLocale();
 
     const { ref: revealRef, hasEntered } = useRevealOnScroll(
         {
@@ -39,11 +40,11 @@ const HomeHeader = () => {
     const name = t("heroName");
     const words = name.split(" ");
     const letters = [...name];
-    const isEnglish = i18n.language === "en";
+    const isEnglish = locale === "en";
 
     return (
         <section
-            key={i18n.language}
+            key={locale}
             className={`${classes.container} ${hasEntered ? classes.showContainerClass : ""}`}
             id="home"
             ref={combinedRef}>

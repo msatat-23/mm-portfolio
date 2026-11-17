@@ -1,12 +1,21 @@
-
+import { setRequestLocale } from "next-intl/server";
 import classes from "./page.module.css";
 import HomeHeader from "@/components/homeHeader/homeHeader";
 import Projects from "@/components/projects/projects";
 import TechStack from "@/components/techStack/techStack";
 import Experience from "@/components/experience/experience";
 import ContactSection from "@/components/contactSection/contactSection";
+import { getExperience, getProjectCards } from "@/utils/localize";
 
-export default function Home() {
+export const dynamic = "force-static";
+
+export default async function Home({ params }) {
+
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const experience = getExperience(locale);
+  const projects = getProjectCards(locale);
 
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -21,8 +30,6 @@ export default function Home() {
     knowsAbout: ["TypeScript", "React", "Next.js", "NestJS", "PostgreSQL", "Prisma", "REST API design"],
   };
 
-
-
   return (
     <main className={classes.page}>
 
@@ -34,8 +41,8 @@ export default function Home() {
 
       <HomeHeader />
       <TechStack />
-      <Experience />
-      <Projects />
+      <Experience jobs={experience} />
+      <Projects projects={projects} />
       <ContactSection />
 
     </main>
