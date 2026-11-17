@@ -20,23 +20,18 @@ const Project = (
         description,
         technologies = [],
         liveLink,
-        // Optional per-project image tuning (can be set later from projects.json):
-        // imageFit: "cover" | "contain"
-        // imagePosition: any CSS object-position, e.g. "top", "center", "50% 20%"
         imageFit = "cover",
         imagePosition = "top center",
     }) => {
 
     const t = useTranslations();
 
-    // each card reveals itself when IT scrolls into view
     const { ref: revealRef, hasEntered } = useRevealOnScroll({
         threshold: 0.15,
         rootMargin: "0px 0px -6% 0px",
         once: true,
     });
 
-    // mouse-follow spotlight + subtle 3D tilt (desktop mouse only, via CSS vars)
     const handlePointerMove = (e) => {
         if (e.pointerType !== "mouse") return;
         const el = e.currentTarget;

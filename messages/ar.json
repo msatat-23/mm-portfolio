@@ -74,7 +74,7 @@
     "yourMessage": "اكتب رسالتك هنا...",
     "sendMessage": "إرسال الرسالة",
     "contactMe": "تواصل معي",
-    "messageSentSuccess": "تم إرسال رسالتك بنجاح.",
+    "messageSentSuccess": "شكرًا لك! تم إرسال رسالتك بنجاح، وسأرد عليك في أقرب وقت.",
     "messageSentError": "حدث خطأ ما. حاول مرة أخرى.",
     "sendingMessage": "جارٍ الإرسال...",
     "projectDetails": {

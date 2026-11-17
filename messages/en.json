@@ -74,7 +74,7 @@
     "yourMessage": "Write your message here...",
     "sendMessage": "Send Message",
     "contactMe": "Contact Me",
-    "messageSentSuccess": "Your message has been sent successfully.",
+    "messageSentSuccess": "Thank you! Your message has been sent successfully. I'll get back to you soon.",
     "messageSentError": "Something went wrong. Please try again.",
     "sendingMessage": "Sending...",
     "projectDetails": {
