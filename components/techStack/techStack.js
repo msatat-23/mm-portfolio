@@ -40,6 +40,7 @@ import {
     GitHubIcon,
     VscodeIcon,
     PostmanIcon,
+    DockerIcon,
 } from "../../icons/techStack";
 import { useTranslations } from "next-intl";
 import useRevealOnScroll from "@/hooks/useRevealOnScroll";
@@ -128,6 +129,7 @@ const TechStack = () => {
                 <VitestIcon />
 
                 {/* DevOps & Tools */}
+                <DockerIcon />
                 <GitIcon />
                 <GitHubIcon />
                 <VscodeIcon />
